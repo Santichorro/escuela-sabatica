@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manifestación profética en momentos cruciales — Lección 11</title>
+<meta name="theme-color" content="#181517">
+<link rel="preload" href="../../fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../leccion.css">
+<script>
+  // Esqueleto de carga: la lección se dibuja con su geometría real y cada
+  // texto se muestra como una barra gris en su posición exacta. Cuando las
+  // fuentes están listas (y tras un mínimo breve) aparece el contenido.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('sk', 'sk-wait', 'is-loading');
+    var MIN = 450, MAX_FONTS = 2000;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+    var dom = new Promise(function (ok) {
+      if (document.readyState !== 'loading') ok();
+      else document.addEventListener('DOMContentLoaded', ok);
+    });
+    // Se piden explícitamente las fuentes que usa la lección; si no, el
+    // navegador puede darlas por "listas" antes de empezar a descargarlas.
+    var fonts = dom.then(function () {
+      if (!document.fonts || !document.fonts.load) return null;
+      var faces = ['400 16px "Outfit Variable"', '600 16px "Outfit Variable"',
+                   '400 16px "Newsreader Variable"', 'italic 400 16px "Newsreader Variable"'];
+      var loads = Promise.all(faces.map(function (f) { return document.fonts.load(f); }))
+        .then(function () { return document.fonts.ready; });
+      return Promise.race([loads, wait(MAX_FONTS)]);
+    });
+    // Mientras llegan las fuentes no se muestra nada: así el esqueleto ya
+    // tiene el tamaño definitivo y no se mueve.
+    fonts.then(function () { root.classList.remove('sk-wait'); });
+    Promise.all([fonts, wait(MIN)]).then(function () {
+      requestAnimationFrame(function () {
+        // La animación de entrada de la página desplazaría el contenido.
+        var fi = document.querySelectorAll('.fade-in');
+        for (var i = 0; i < fi.length; i++) fi[i].classList.remove('fade-in');
+        root.classList.remove('is-loading');
+        setTimeout(function () { root.classList.remove('sk'); }, reduce ? 0 : 450);
+      });
+    });
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-row">
+      <a class="back-link" href="/#biblioteca" aria-label="Volver a la biblioteca"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span class="back-link__text" aria-hidden="true">Biblioteca</span></a>
+      <div>
+        <span class="eyebrow" id="sectionLabel">Lección 11</span>
+        <h1 class="page-title" id="pageTitle">Portada</h1>
+      </div>
+      <span class="page-counter" id="pageCounterTop"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="content-scroll" id="contentScroll">
+    <div class="content-inner" id="contentInner"></div>
+  </div>
+
+  <footer class="app-footer">
+    <button class="nav-btn" id="prevBtn">‹ Anterior</button>
+    <button class="toc-btn" id="tocBtn" aria-label="Índice"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+    <button class="nav-btn nav-btn--primary" id="nextBtn">Siguiente ›</button>
+  </footer>
+
+  <div class="toc-overlay" id="tocOverlay">
+    <div class="toc-panel">
+      <div class="toc-head">
+        <span>Índice de la lección</span>
+        <button id="tocClose" aria-label="Cerrar"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+      </div>
+      <ul id="tocList"></ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+  var qn = 0;
+
+  function v(label, text){
+    return '<div class="verse-block"><span class="block-label">' + label + '</span><blockquote>' + text + '</blockquote></div>';
+  }
+  function e(paras, cite, note){
+    if(typeof paras === 'string'){ paras = [paras]; }
+    var inner = paras.map(function(t){ return '<blockquote>' + t + '</blockquote>'; }).join('');
+    return '<div class="egw-block"><span class="block-label">ESPÍRITU DE PROFECÍA</span>' + inner + '<cite>' + cite + '</cite>' +
+      (note ? '<p class="block-note"><b>Nota para el maestro:</b> ' + note + '</p>' : '') + '</div>';
+  }
+  function q(question, answer){
+    qn++;
+    var id = 'a' + qn;
+    return '<div class="question-card">' +
+      '<span class="question-label">PREGUNTA ' + qn + ' PARA DISCUSIÓN</span>' +
+      '<p class="question-text">' + question + '</p>' +
+      '<button class="answer-toggle" aria-expanded="false" data-answer="' + id + '">Ver respuesta orientativa</button>' +
+      '<div class="answer-panel" id="' + id + '"><span class="who">GUÍA PARA EL MAESTRO</span>' + answer + '</div>' +
+    '</div>';
+  }
+
+
+  // Bloques añadidos desde la lección 9: estudio de palabra, ilustración,
+  // aplicación práctica e idea central (estilos en leccion.css).
+  function w(lang, term, orig, code, body){
+    return '<div class="word-block"><span class="block-label">ESTUDIO DE PALABRA · ' + lang.toUpperCase() + '</span>' +
+      '<p class="word-term"><span class="word-translit">' + term + '</span> <span class="word-orig" lang="' + code + '">' + orig + '</span></p>' +
+      '<p>' + body + '</p></div>';
+  }
+  function il(title, text, limit){
+    return '<div class="illus-block"><span class="block-label">ILUSTRACIÓN</span><h3>' + title + '</h3><p>' + text + '</p>' +
+      (limit ? '<div class="illus-limit"><span class="block-label">LÍMITE DE LA ILUSTRACIÓN</span><p>' + limit + '</p></div>' : '') + '</div>';
+  }
+  function ap(title, items){
+    return '<div class="apply-block"><span class="block-label">APLICACIÓN PRÁCTICA</span><h3>' + title + '</h3><ol class="steps">' +
+      items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ol></div>';
+  }
+  function key(text){
+    return '<div class="key-idea"><span class="block-label">IDEA CENTRAL</span><p>' + text + '</p></div>';
+  }
+
+
+  var pages = [
+
+    /* 0 ---------------- PORTADA */
+    {
+      tag: "Lección 11 · 4to trimestre 2026",
+      title: "Portada",
+      html:
+        "<div class=\"cover\"><span class=\"kicker\">4TO TRIMESTRE 2026 · LECCIÓN 11</span><h1>Manifestación profética en momentos cruciales</h1><p class=\"subtitle\">Antes de cada momento decisivo, Dios habló. No para alimentar la curiosidad, sino para que su pueblo pudiera responder a tiempo. De Noé a Juan, y hasta nuestros días.</p><div class=\"memory-verse\">«Porque no hará nada Jehová el Señor, sin que revele su secreto a sus siervos los profetas.»<cite>Amós 3:7 — Texto para memorizar</cite></div><p class=\"readings\"><b>Lee para el estudio de esta semana:</b> 2 Pedro 2:5; Jueces 4:4-16; 1 Reyes 18:21, 38, 39; Isaías 59:1-4; Nehemías 9:30; Apocalipsis 1:1-3.</p><button class=\"start-btn\" id=\"startBtn\">Comenzar la clase →</button></div>"
+    },
+
+    /* 1 ---------------- DIOS AVISA ANTES DE ACTUAR */
+    {
+      tag: "Punto de partida",
+      title: "Dios avisa antes de actuar",
+      html:
+        "<p class=\"lead\">Dibuja una línea de tiempo desde la creación hasta hoy y marca los momentos decisivos del pueblo de Dios. Ahora fíjate en algo: en cada uno de esos puntos hay un profeta.</p>" +
+        "<p>Noé, antes del diluvio. Moisés, en la liberación de Egipto. Samuel, cuando Israel pidió rey. Ahías, cuando el reino se iba a dividir. Oseas, antes de la caída de Israel, y Jeremías, antes del exilio de Judá. Daniel y Ezequiel, durante el cautiverio. Hageo y Zacarías, en el regreso y la reconstrucción. Juan el Bautista, cuando el Mesías ya estaba entre ellos. Y en la iglesia apostólica, Agabo, Silas, las cuatro hijas de Felipe, Pablo y Juan. Nunca faltó una voz profética en un momento crucial.</p>" +
+        v("AMÓS 3:7", "«Porque no hará nada Jehová el Señor, sin que revele su secreto a sus siervos los profetas.»") +
+        w("Hebreo", "sod", "סוֹד", "he", "«Secreto» traduce sod, que no significa simplemente algo oculto. Es el consejo íntimo, la conversación del círculo de confianza, el lugar donde un rey comparte sus planes con sus consejeros. Jeremías usa la misma palabra para denunciar a los falsos profetas: «¿Quién estuvo en el secreto [sod] de Jehová, y vio, y oyó su palabra?» (Jer. 23:18). Amós dice que Dios invita a sus profetas a esa mesa de consejo. Dios no actúa a espaldas de su pueblo.") +
+        "<p>¿Por qué avisa Dios? Porque sus advertencias no son señal de que dejó de amarnos, sino lo contrario. Dios advierte porque todavía hay tiempo para responder. Corrige porque todavía puede restaurar. Revela lo que viene porque quiere que sus hijos estén preparados.</p>" +
+        e(["«Dios vive y reina. Su gloria no se confina a templos hechos de manos. No ha cerrado el cielo a su pueblo. Tanto en la era judaica como en esta, Dios revela sus secretos a sus siervos los profetas.»"], "El Cristo triunfante, p. 329") +
+        "<p>Esta semana recorremos cinco momentos cruciales: el diluvio, la opresión cananea, la crisis de Baal, el exilio y la espera de la iglesia primitiva. En cada uno, el mensaje fue distinto: advertencia, dirección, confrontación, esperanza, paciencia. Pero el propósito fue el mismo: provocar una respuesta. Y al final nos haremos la pregunta inevitable: si Dios habló en cada momento decisivo del pasado, ¿guardaría silencio antes del más decisivo de todos, el regreso de Cristo?</p>" +
+        q("Amós dice que Dios no hace nada sin revelarlo antes a sus profetas. ¿Qué nos dice eso acerca del carácter de Dios? ¿Cómo cambia nuestra forma de entender las advertencias de la Biblia?", "<p>Busca que el grupo vea que un Dios que avisa es un Dios que respeta la libertad humana y quiere que las personas tengan la oportunidad de elegir (2 Ped. 3:9). Un juez arbitrario no avisa; un padre sí. Corrige la idea de que las profecías de juicio muestran a un Dios severo: el hecho mismo de que anuncie lo que viene es un acto de misericordia. Pregunta si alguien ha recibido una advertencia (médica, financiera, de un amigo) que después agradeció.</p>")
+    },
+
+    /* 2 ---------------- UNA ADVERTENCIA CON ARCA */
+    {
+      tag: "Tema 1",
+      title: "Una advertencia con arca",
+      html:
+        "<p class=\"lead\">La humanidad antes del diluvio no era ignorante de Dios. Fue una generación que fue avisada durante ciento veinte años y decidió no escuchar.</p>" +
+        v("GÉNESIS 6:5", "«Y vio Jehová que la maldad de los hombres era mucha en la tierra, y que todo designio de los pensamientos del corazón de ellos era de continuo solamente el mal.»") +
+        "<p>En medio de esa sociedad, Dios encontró un hombre que caminaba con él (Gén. 6:9). Y no solo le reveló lo que vendría; le dio una tarea que convertía su vida entera en un sermón.</p>" +
+        v("HEBREOS 11:7", "«Por la fe Noé, cuando fue advertido por Dios acerca de cosas que aún no se veían, con temor preparó el arca en que su casa se salvase; y por esa fe condenó al mundo, y fue hecho heredero de la justicia que viene por la fe.»") +
+        v("2 PEDRO 2:5", "«y si no perdonó al mundo antiguo, sino que guardó a Noé, pregonero de justicia, con otras siete personas, trayendo el diluvio sobre el mundo de los impíos;»") +
+        w("Griego", "kḗryx", "κῆρυξ", "el", "«Pregonero» es kḗryx, el heraldo oficial que recorría las ciudades anunciando en voz alta los decretos del rey. No inventaba el mensaje ni lo suavizaba: lo proclamaba. De la misma raíz viene kḗrygma, la palabra que el Nuevo Testamento usa para la predicación del evangelio. Noé fue el primer heraldo del que habla la Biblia, y cada martillazo en el arca repetía su anuncio.") +
+        e(["«Ciento veinte años antes del diluvio, el Señor, mediante un santo ángel, comunicó a Noé su propósito, y le ordenó que construyese un arca. Mientras la construía, debía predicar que Dios iba a traer sobre la tierra un diluvio para destruir a los impíos. Los que creyeran en el mensaje, y se preparasen para ese acontecimiento mediante el arrepentimiento y la reforma, obtendrían perdón y serían salvos.»"], "Patriarcas y profetas, p. 81") +
+        "<h2 class=\"section-h\">Juicio y salida, en el mismo mensaje</h2>" +
+        "<p>El mensaje de Noé tenía dos caras que no se pueden separar. «Viene una destrucción» y «hay una manera de salvarse». El arca era a la vez advertencia e invitación. Quien anuncia solo el juicio presenta a un Dios sin misericordia; quien anuncia solo la misericordia esconde el peligro real. La Biblia mantiene las dos.</p>" +
+        "<p>Y esto es justamente lo que a muchos no les gusta de la profecía. Cuando se habla de amor y perdón, todos dicen «amén». Cuando se habla de juicio, se cambia de emisora. Pero Jesús, en un mismo discurso, dijo «Venid, benditos de mi Padre» y «Apartaos de mí, malditos» (Mat. 25:34, 41). Dios anuncia el juicio precisamente porque quiere que estemos en el grupo de los salvos.</p>" +
+        v("MATEO 24:37-39", "«Mas como en los días de Noé, así será la venida del Hijo del Hombre. Porque como en los días antes del diluvio estaban comiendo y bebiendo, casándose y dando en casamiento, hasta el día en que Noé entró en el arca, y no entendieron hasta que vino el diluvio y se los llevó a todos, así será también la venida del Hijo del Hombre.»") +
+        "<p>Nota lo que Jesús describe: no orgías ni crímenes, sino vida normal. Comer, beber, casarse. El problema de los contemporáneos de Noé no era solo su maldad, sino su distracción. Estaban tan ocupados con lo inmediato que no entendieron. Esa es la descripción de una generación con agenda llena y oídos cerrados, y se parece mucho a la nuestra.</p>" +
+        "<p>La historia no termina en el agua, sino en un arco en las nubes (Gén. 9:13). Aun el relato más severo de juicio termina apuntando a la fidelidad de Dios: cumple lo que advierte y cumple lo que promete.</p>" +
+        il("La alarma de humo", "Nadie se enoja con la alarma de humo por despertarlo a las tres de la mañana si hay fuego en la casa. Molesta, sí; pero nadie la arranca del techo por decir la verdad. La alarma no causa el fuego; avisa a tiempo para salir.", "Una alarma no tiene corazón; Dios sí. Sus advertencias no son mecánicas: vienen acompañadas de un llamado personal, de paciencia y de un camino preparado. Noé no solo gritó «¡fuego!»: construyó la puerta de salida y la dejó abierta durante años.") +
+        q("Hebreos dice que Noé actuó «con temor» sobre «cosas que aún no se veían». ¿Qué diferencia hay entre ese temor y el miedo que paraliza? ¿Cómo se ve hoy actuar por fe ante una advertencia de Dios antes de ver las consecuencias?", "<p>El temor de Noé es reverencia que mueve a la acción: lo llevó a construir, no a esconderse. El miedo paralizante, en cambio, no produce obediencia. Lleva al grupo a ejemplos concretos: cambiar un hábito de salud antes del diagnóstico, poner límites a una relación antes de que cause daño, ordenar las finanzas antes de la crisis, atender una conciencia inquieta antes de una caída. La pregunta clave es: ¿espero a ver el diluvio para tomar en serio la Palabra?</p>") +
+        q("Jesús comparó la generación final con la de Noé, pero no por su violencia, sino porque «comían, bebían, se casaban… y no entendieron». ¿Por qué la normalidad puede ser más peligrosa que la maldad abierta?", "<p>La maldad evidente alarma; la rutina adormece. Nadie se escandaliza por comer o casarse, y por eso nadie nota cuando esas cosas buenas desplazan a Dios. Ayuda a conectar con la agenda moderna: trabajo, estudio, pantallas, entretenimiento infinito. Evita que la conversación condene las actividades normales en sí; el problema no es comer o casarse, sino vivir como si no hubiera nada más. Pregunta: ¿qué llena tanto mi agenda que no me deja escuchar?</p>")
+    },
+
+    /* 3 ---------------- «¿NO HA SALIDO JEHOVÁ DELANTE DE TI?» */
+    {
+      tag: "Tema 2",
+      title: "«¿No ha salido Jehová delante de ti?»",
+      html:
+        "<p class=\"lead\">No todos los momentos cruciales piden una advertencia de juicio. A veces el pueblo ya está derrotado, y lo que necesita es alguien que le recuerde quién va delante.</p>" +
+        "<p>Israel llevaba veinte años bajo la opresión de Jabín, rey cananeo, y de su general Sísara, que tenía novecientos carros de hierro (Jue. 4:3). Para un pueblo sin armas, eso era el equivalente a tanques. Entonces Dios habló por medio de una mujer.</p>" +
+        v("JUECES 4:4-7", "«Gobernaba en aquel tiempo a Israel una mujer, Débora, profetisa, mujer de Lapidot; y acostumbraba sentarse bajo la palmera de Débora, entre Ramá y Bet-el, en el monte de Efraín; y los hijos de Israel subían a ella a juicio. Y ella envió a llamar a Barac hijo de Abinoam, de Cedes de Neftalí, y le dijo: ¿No te ha mandado Jehová Dios de Israel, diciendo: Ve, junta a tu gente en el monte de Tabor, y toma contigo diez mil hombres de la tribu de Neftalí y de la tribu de Zabulón; y yo atraeré hacia ti al arroyo de Cisón a Sísara, capitán del ejército de Jabín, con sus carros y su ejército, y lo entregaré en tus manos?»") +
+        "<p>Débora no cuestionó si había suficientes tropas ni argumentó que Israel era demasiado débil. Transmitió el mensaje con convicción. Barac, en cambio, puso una condición: «Si tú fueres conmigo, yo iré; pero si no fueres conmigo, no iré» (4:8). Débora aceptó acompañarlo, pero le advirtió que la gloria de la victoria no sería suya (4:9).</p>" +
+        v("JUECES 4:14", "«Entonces Débora dijo a Barac: Levántate, porque este es el día en que Jehová ha entregado a Sísara en tus manos. ¿No ha salido Jehová delante de ti? Y Barac descendió del monte de Tabor, y diez mil hombres en pos de él.»") +
+        "<p>Esa pregunta lo cambia todo. Barac miraba los carros de hierro y calculaba fuerzas. Débora dirigió su mirada a otro lugar: no a cuántos soldados tenían, sino a quién iba delante. Y la Biblia sugiere cómo ocurrió la victoria: el cántico dice que «desde los cielos pelearon las estrellas» y que «los barrió el torrente de Cisón» (Jue. 5:20, 21). Una lluvia inesperada habría convertido el valle en un lodazal donde los carros de hierro quedaron inútiles. La gran ventaja de Sísara se volvió su trampa.</p>" +
+        e(["«Los israelitas se habían ubicado en una posición ventajosa en las montañas, esperando la oportunidad favorable para el ataque. Alentado por la seguridad que le dio Débora de que en ese día obtendrían una victoria significativa, Barac condujo a su ejército hacia la abierta planicie y atacó audazmente al enemigo. El Dios de los ejércitos luchó a favor de Israel, y ni la capacidad bélica ni la superioridad numérica ni el equipo que poseían pudieron soportar el ataque.»"], "Reflejemos a Jesús, p. 321") +
+        "<h2 class=\"section-h\">Un liderazgo que devuelve la gloria</h2>" +
+        "<p>Después de la victoria, Débora y Barac no levantaron un monumento a sí mismos. Cantaron a Dios (Jue. 5:1-3). Ahí está la naturaleza del verdadero liderazgo espiritual: la persona que Dios usa no convierte el éxito en una plataforma para su propia importancia.</p>" +
+        v("JUECES 5:2, 3", "«Por haberse puesto al frente los caudillos en Israel, por haberse ofrecido voluntariamente el pueblo, load a Jehová. Oíd, reyes; escuchad, oh príncipes; yo cantaré a Jehová, cantaré salmos a Jehová, el Dios de Israel.»") +
+        "<p>Y un detalle consolador: el Barac vacilante, que no quiso ir solo, aparece siglos después en la galería de la fe de Hebreos 11:32. Dios no esperó a que tuviera una fe perfecta. Le bastó una fe que, aunque temblando, obedeció.</p>" +
+        "<p>Débora también nos recuerda que Dios llamó a mujeres al ministerio profético: Miriam, Débora, Hulda (2 Rey. 22:14), Ana (Luc. 2:36), las hijas de Felipe (Hech. 21:9). No es extraño, entonces, que en los últimos días Dios volviera a usar a una joven para hablar a su iglesia.</p>" +
+        il("El GPS en el túnel", "Cuando entras a un túnel, el GPS pierde la señal y la pantalla parece congelada. Pero el camino sigue ahí, y el conductor que conoce la ruta no frena en seco. Débora no veía la salida del túnel; conocía al que había trazado el camino.", "La ilustración tiene un límite importante: Dios no es una aplicación que garantiza el resultado que queremos. La historia de Débora no promete que siempre ganaremos la batalla que elegimos. Promete que, cuando Dios llama, su presencia pesa más que nuestras limitaciones.") +
+        q("Barac dijo: «Si tú fueres conmigo, yo iré». ¿Es eso falta de fe o una sabia necesidad de apoyo? ¿Qué nos enseña que, aun así, aparezca en Hebreos 11?", "<p>Deja que el grupo discuta ambas lecturas: hay algo de inseguridad (Débora le advierte que perderá la gloria), pero también reconoce que necesitaba la voz profética cerca. La lección: Dios trabaja con personas imperfectas y valora la obediencia aunque tiemble. Conecta con la vida: a veces necesitamos a alguien que nos acompañe a obedecer (un mentor, un amigo de oración, un compañero de iglesia), y eso no es debilidad. Lo que no podemos hacer es convertir nuestras condiciones en excusas permanentes.</p>") +
+        q("Débora le preguntó a Barac: «¿No ha salido Jehová delante de ti?». ¿Qué «carros de hierro» enfrentamos hoy (en la familia, el estudio, el trabajo o la iglesia)? ¿Cómo se ve mirar quién va delante en lugar de contar recursos?", "<p>Busca ejemplos reales: una enfermedad, una deuda, un examen decisivo, un ambiente laboral hostil, una iglesia pequeña con un gran proyecto. Mirar quién va delante no significa ignorar los recursos ni dejar de planificar: Barac igual reunió diez mil hombres. Significa que la planificación se hace con fe y no desde el miedo. Corrige la idea de que la fe garantiza el resultado que deseamos; la promesa es la presencia de Dios.</p>")
+    },
+
+    /* 4 ---------------- ¿HASTA CUÁNDO CLAUDICARÉIS? */
+    {
+      tag: "Tema 3",
+      title: "¿Hasta cuándo claudicaréis?",
+      html:
+        "<p class=\"lead\">Cuando Israel pidió rey, los profetas asumieron una tarea delicada: aconsejar, advertir y, cuando era necesario, confrontar a los reyes. Pocas confrontaciones fueron tan dramáticas como la de Elías y Acab.</p>" +
+        "<p>Acab se había casado con Jezabel, y el culto a Baal, el dios cananeo de la lluvia y la fertilidad, se había extendido por todo Israel. Por eso el mensaje de Elías fue tan preciso: no habría lluvia (1 Rey. 17:1). Dios desafiaba a Baal en su propio terreno. Tres años y medio después, cuando el rey y el profeta se encontraron, la reacción de Acab fue reveladora.</p>" +
+        v("1 REYES 18:17, 18", "«Cuando Acab vio a Elías, le dijo Acab: ¿Eres tú el que turbas a Israel? Y él respondió: Yo no he turbado a Israel, sino tú y la casa de tu padre, dejando los mandamientos de Jehová, y siguiendo a los baales.»") +
+        "<p>Acab hizo lo que hacemos a menudo cuando una verdad nos incomoda: culpar al mensajero. Elías no había causado la crisis; solo la estaba exponiendo. Acab tenía la misma actitud con el profeta Micaías, al que no quería consultar:</p>" +
+        v("1 REYES 22:8", "«El rey de Israel respondió a Josafat: Aún hay un varón por el cual podríamos consultar a Jehová, Micaías hijo de Imla; mas yo le aborrezco, porque nunca me profetiza bien, sino solamente mal.»") +
+        "<h2 class=\"section-h\">La pregunta del Carmelo</h2>" +
+        v("1 REYES 18:21", "«Y acercándose Elías a todo el pueblo, dijo: ¿Hasta cuándo claudicaréis vosotros entre dos pensamientos? Si Jehová es Dios, seguidle; y si Baal, id en pos de él. Y el pueblo no respondió palabra.»") +
+        w("Hebreo", "pasaj", "פָּסַח", "he", "«Claudicar» traduce pasaj: cojear, saltar de un pie al otro, andar renqueando. Elías pinta a un pueblo que avanza a saltitos entre dos caminos. Y hay una ironía en el texto: unos versículos después, el mismo verbo describe a los profetas de Baal, que «andaban saltando [pasaj] cerca del altar» (18:26). Quien cojea entre Dios y los ídolos termina bailando la danza de los ídolos.") +
+        "<p>El problema de Israel no era que nunca hubiera oído hablar de Dios. Quería mantener una lealtad dividida: un poco de Jehová, un poco de Baal, por si acaso. Y el silencio del pueblo («no respondió palabra») lo dice todo. Hay silencios que son una respuesta.</p>" +
+        v("1 REYES 18:36, 37", "«Cuando llegó la hora de ofrecerse el holocausto, se acercó el profeta Elías y dijo: Jehová Dios de Abraham, de Isaac y de Israel, sea hoy manifiesto que tú eres Dios en Israel, y que yo soy tu siervo, y que por mandato tuyo he hecho todas estas cosas. Respóndeme, Jehová, respóndeme, para que conozca este pueblo que tú, oh Jehová, eres el Dios, y que tú vuelves a ti el corazón de ellos.»") +
+        "<p>Fíjate en la oración: el objetivo del fuego no era el espectáculo, sino que Dios volviera a sí el corazón del pueblo. El milagro estaba al servicio del arrepentimiento.</p>" +
+        v("1 REYES 18:38, 39", "«Entonces cayó fuego de Jehová, y consumió el holocausto, la leña, las piedras y el polvo, y aun lamió el agua que estaba en la zanja. Viéndolo todo el pueblo, se postraron y dijeron: ¡Jehová es el Dios, Jehová es el Dios!»") +
+        "<h2 class=\"section-h\">Después del fuego, el enebro</h2>" +
+        "<p>Un día después de la mayor victoria de su vida, Elías huía de Jezabel y pedía morir bajo un enebro (1 Rey. 19:4). El profeta del fuego también tuvo su noche oscura. Y Dios no lo reprendió primero: lo dejó dormir, le dio pan y agua, y después le habló en un silbo apacible (19:5-12).</p>" +
+        e(["«Así ocurrió con Elías. Con la ayuda de Dios había derrotado a los profetas de Baal. Pero se desanimó por los resultados de la manifestación de Dios. Bajo las amenazas de una reina impía se desvanecieron su valor y su fe. Perdió de vista al Señor a cuyo cuidado estaba y, sin que nadie se lo ordenara, huyó para salvar su vida.»"], "El Cristo triunfante, pp. 164, 165") +
+        "<p>La historia no termina en el Carmelo. Malaquías anunció que, antes del gran día de Jehová, Dios enviaría «el profeta Elías» para hacer volver los corazones (Mal. 4:5, 6). Jesús aplicó la profecía a Juan el Bautista (Mat. 17:11-13), y los adventistas entendemos que se aplica también al mensaje que prepara al mundo para la segunda venida. El tiempo del fin vuelve a ser un tiempo del Carmelo: un llamado a dejar de cojear y decidir.</p>" +
+        q("Acab llamó a Elías «el que turba a Israel». ¿Por qué es más fácil culpar al mensajero que aceptar el mensaje? ¿Dónde vemos esa reacción hoy, en la familia, el trabajo o la iglesia?", "<p>Aceptar el mensaje exige cambiar; atacar al mensajero no. Ejemplos: el hijo que se enoja con el padre que le señala una mala amistad, el empleado que desacredita al auditor, el miembro que critica al predicador porque el sermón lo tocó. Lleva también la conversación al otro lado: cuando somos nosotros quienes debemos decir una verdad difícil, Elías y Micaías nos enseñan a hacerlo con claridad, sin agresividad y aceptando el costo. Corrige el malentendido de que todo el que nos incomoda es un profeta: la verdad se mide con la Palabra, no con lo molesto que resulte.</p>") +
+        q("Israel no rechazaba a Dios por completo; quería a Dios y a Baal. ¿Cuáles son los «baales» modernos con los que intentamos convivir sin renunciar a Dios? ¿Por qué Elías dice que ese término medio no existe?", "<p>Baal prometía lluvia, cosechas y prosperidad: era el dios de la seguridad material. Hoy pueden ser el dinero, el éxito profesional, la aprobación en redes, el entretenimiento, una relación que sabemos que no agrada a Dios. Elías no ataca la existencia de la lluvia o la cosecha, sino la lealtad dividida. Jesús dijo lo mismo: «Ninguno puede servir a dos señores» (Mat. 6:24). Termina con la pregunta personal, sin pedir respuestas en voz alta: ¿en qué área de mi vida estoy cojeando entre dos pensamientos?</p>")
+    },
+
+    /* 5 ---------------- LA PACIENCIA QUE INSISTE */
+    {
+      tag: "Tema 4",
+      title: "La paciencia que insiste",
+      html:
+        "<p class=\"lead\">La historia de Israel y Judá muestra uno de los rasgos más impresionantes del carácter de Dios: no se cansa de llamar.</p>" +
+        v("JUECES 2:18, 19", "«Y cuando Jehová les levantaba jueces, Jehová estaba con el juez, y los libraba de mano de los enemigos todo el tiempo de aquel juez; porque Jehová era movido a misericordia por sus gemidos a causa de los que los oprimían y afligían. Mas acontecía que al morir el juez, ellos volvían atrás, y se corrompían más que sus padres, siguiendo a dioses ajenos para servirles, e inclinándose delante de ellos; y no se apartaban de sus obras, ni de su obstinado camino.»") +
+        "<p>El ciclo de los jueces (pecado, opresión, clamor, liberación, olvido) se repitió durante siglos. Y siguió en tiempos de los reyes. Dios no envió a su pueblo al exilio la primera vez que pecó. Habló, volvió a hablar, y habló otra vez.</p>" +
+        v("2 CRÓNICAS 36:15, 16", "«Y Jehová el Dios de sus padres envió constantemente palabra a ellos por medio de sus mensajeros, porque él tenía misericordia de su pueblo y de su habitación. Mas ellos hacían escarnio de los mensajeros de Dios, y menospreciaban sus palabras, burlándose de sus profetas, hasta que subió la ira de Jehová contra su pueblo, y no hubo ya remedio.»") +
+        w("Hebreo", "hashkém veshalóaj", "הַשְׁכֵּם וְשָׁלוֹחַ", "he", "Donde la RVR1960 dice «constantemente», el hebreo usa una expresión vívida: «madrugando y enviando». Es la imagen de alguien que se levanta antes del amanecer para enviar un mensaje urgente. Jeremías la usa una y otra vez: «os envié todos los profetas mis siervos, enviándolos desde temprano y sin cesar» (Jer. 7:25). Dios se presenta como un padre que madruga para buscar a un hijo que no quiere volver a casa.") +
+        v("NEHEMÍAS 9:30", "«Les soportaste por muchos años, y les testificaste con tu Espíritu por medio de tus profetas, pero no escucharon; por lo cual los entregaste en mano de los pueblos de la tierra.»") +
+        "<p>La multiplicación de advertencias no era señal de un Dios impaciente, sino de un Dios extremadamente paciente. Pero la paciencia de Dios no elimina las consecuencias. Isaías explica dónde estaba el problema:</p>" +
+        v("ISAÍAS 59:1, 2", "«He aquí que no se ha acortado la mano de Jehová para salvar, ni se ha agravado su oído para oír; pero vuestras iniquidades han hecho división entre vosotros y vuestro Dios, y vuestros pecados han hecho ocultar de vosotros su rostro para no oír.»") +
+        "<p>Israel cayó ante Asiria en el 722 a. C., y Judá ante Babilonia en el 586 a. C. No porque Dios dejara de amarlos de repente, sino porque durante generaciones rechazaron lo que él usó para restaurarlos. Siglos después, Jesús lloró sobre Jerusalén con el mismo dolor:</p>" +
+        v("MATEO 23:37", "«¡Jerusalén, Jerusalén, que matas a los profetas, y apedreas a los que te son enviados! ¡Cuántas veces quise juntar a tus hijos, como la gallina junta sus polluelos debajo de las alas, y no quisiste!»") +
+        "<h2 class=\"section-h\">Disciplina no es abandono</h2>" +
+        "<p>Aun en el exilio, Dios siguió hablando. Ezequiel ministró entre los cautivos junto al río Quebar; Daniel recibió en Babilonia las profecías más amplias de la Biblia. Precisamente cuando todo parecía perdido, Dios envió las promesas más grandes de restauración.</p>" +
+        v("ISAÍAS 59:20", "«Y vendrá el Redentor a Sion, y a los que se volvieren de la iniquidad en Jacob, dice Jehová.»") +
+        v("EZEQUIEL 36:26", "«Os daré corazón nuevo, y pondré espíritu nuevo dentro de vosotros; y quitaré de vuestra carne el corazón de piedra, y os daré un corazón de carne.»") +
+        e(["«Las palabras «os daré corazón nuevo», significan, «os daré una mente nueva». Ese cambio de corazón va siempre acompañado por un claro concepto del deber cristiano, por la comprensión de la verdad.»"], "El Cristo triunfante, p. 353") +
+        il("Las llamadas perdidas", "Imagina una madre que llama a su hijo una, diez, cincuenta veces. Cada llamada perdida en la pantalla no es una acusación: es una prueba de amor. Pero si el hijo nunca contesta, un día la conversación que pudo tener no ocurre.", "La comparación se queda corta: Dios no solo llama desde lejos. En Cristo vino en persona a buscarnos (Luc. 19:10). Y aun cuando cosechamos las consecuencias de no contestar, sigue llamando en medio de ellas, como lo hizo en Babilonia.") +
+        q("Esta historia debería producir dos cosas en nosotros: seriedad frente al pecado y confianza frente a la gracia. ¿Qué pasa si nos quedamos solo con una de las dos?", "<p>Solo seriedad lleva al legalismo y a la desesperación: «Dios ya se cansó de mí». Solo confianza lleva a la presunción: «Dios siempre perdona, así que no importa». El pueblo de Israel cayó en la segunda; muchos creyentes sinceros caen en la primera. Ayuda a ver que la misma historia que muestra el exilio muestra las promesas de restauración. Pregunta si alguien piensa que Dios ya no quiere restaurarlo; Isaías 59:20 y Ezequiel 36 son la respuesta.</p>") +
+        q("¿Hay alguna corrección de Dios que has escuchado tantas veces que ya dejaste de prestarle atención? ¿Qué nos enseña la expresión «madrugando y enviando» sobre cómo ve Dios esas repeticiones?", "<p>Es una pregunta para reflexión personal; no presiones a nadie a responder en voz alta. Puedes compartir un ejemplo propio para dar confianza. El punto central: que Dios repita una advertencia no significa que el tema no importe, sino que todavía nos está dando espacio para volver. Pero 2 Crónicas 36:16 advierte que puede llegar un punto en que «no hubo ya remedio». La paciencia de Dios es una invitación, no un permiso.</p>")
+    },
+
+    /* 6 ---------------- UN PROFETA PARA EL TIEMPO DE ESPERA */
+    {
+      tag: "Tema 5",
+      title: "Un profeta para el tiempo de espera",
+      html:
+        "<p class=\"lead\">Los discípulos vieron a Jesús ascender y oyeron la promesa de que volvería. Pero pasaron los años. Llegó la persecución, murieron creyentes, cayó Jerusalén. Y la pregunta se volvió urgente: ¿cuándo?</p>" +
+        "<p>En ese contexto, el último apóstol vivo fue desterrado a Patmos, una isla rocosa del mar Egeo. Y allí recibió una de las revelaciones más extraordinarias de la Biblia. Apocalipsis no fue escrito para una iglesia cómoda que tenía curiosidad por el futuro; fue escrito para creyentes que necesitaban esperanza para no rendirse.</p>" +
+        v("APOCALIPSIS 1:9", "«Yo Juan, vuestro hermano, y copartícipe vuestro en la tribulación, en el reino y en la paciencia de Jesucristo, estaba en la isla llamada Patmos, por causa de la palabra de Dios y el testimonio de Jesucristo.»") +
+        "<p>Juan no escribe desde un escritorio cómodo. Sabe lo que es esperar mientras se sufre. Y Dios usó precisamente a ese hombre para decirle a la iglesia: la historia todavía no terminó, Cristo está en control, el mal no tendrá la última palabra.</p>" +
+        v("APOCALIPSIS 1:1-3", "«La revelación de Jesucristo, que Dios le dio, para manifestar a sus siervos las cosas que deben suceder pronto; y la declaró enviándola por medio de su ángel a su siervo Juan, que ha dado testimonio de la palabra de Dios, y del testimonio de Jesucristo, y de todas las cosas que ha visto. Bienaventurado el que lee, y los que oyen las palabras de esta profecía, y guardan las cosas en ella escritas; porque el tiempo está cerca.»") +
+        w("Griego", "makários · tēréō", "μακάριος · τηρέω", "el", "Apocalipsis contiene siete bienaventuranzas (1:3; 14:13; 16:15; 19:9; 20:6; 22:7, 14), y la primera es para quien lee, oye y guarda. «Guardar» es tēréō: vigilar, custodiar, cuidar algo valioso como un centinela. No basta con leer o con conocer las profecías. La bendición es para quien las custodia en la vida diaria.") +
+        "<p>Fíjate en el orden del versículo: el libro es «la revelación de Jesucristo». Apocalipsis no es ante todo un libro de bestias, símbolos y fechas, sino un libro donde Jesús es revelado: el que camina entre los candeleros, el Cordero inmolado, el Jinete fiel, el que hace nuevas todas las cosas. Y sus mensajes a las iglesias combinan todo lo que vimos esta semana:</p>" +
+        "<ul class=\"marks\"><li>Juicio: «Por cuanto eres tibio, y no frío ni caliente, te vomitaré de mi boca» (Apoc. 3:16).</li><li>Llamado al arrepentimiento: «Yo reprendo y castigo a todos los que amo; sé, pues, celoso, y arrepiéntete» (3:19).</li><li>Esperanza: «He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo» (3:20).</li><li>Victoria: «Al que venciere, le daré que se siente conmigo en mi trono» (3:21).</li></ul>" +
+        e(["«Solo los que hayan estudiado diligentemente las Escrituras y hayan recibido el amor de la verdad en sus corazones, serán protegidos de los poderosos engaños que cautivarán al mundo. Merced al testimonio bíblico descubrirán al engañador bajo su disfraz.»"], "Maranata: el Señor viene, p. 165") +
+        "<h2 class=\"section-h\">Esperar sin dormirse</h2>" +
+        "<p>Esperar a Jesús no significa solo conocer las profecías sobre su regreso. Significa vivir hoy a la luz de esa esperanza. El que realmente cree que Cristo viene, administra de otra manera su tiempo, su dinero, sus prioridades y su influencia. Y aquí hay un peligro moderno: no que dejemos de creer, sino que nos distraigan tanto que ya no tengamos tiempo para prepararnos.</p>" +
+        q("Apocalipsis bendice al que lee, oye y guarda. ¿Por qué crees que Juan pone las tres cosas juntas? ¿Qué pasa cuando una iglesia sabe mucho de profecía pero no la «guarda»?", "<p>Leer sin guardar produce información sin transformación; guardar sin leer produce prácticas sin comprensión. Una iglesia puede tener gráficos de Daniel y Apocalipsis y, al mismo tiempo, ser la tibia Laodicea. Lleva al grupo a ver que el conocimiento profético genera responsabilidad (Luc. 12:48). Corrige la idea de que estudiar profecía es armar calendarios: el propósito del libro es revelar a Jesús y preparar a un pueblo.</p>") +
+        q("Si de verdad crees que Cristo volverá, ¿qué deberías cambiar ahora en la forma en que usas tu tiempo, tus recursos y tu influencia, incluidas las redes sociales?", "<p>Busca respuestas concretas y no solo «ser mejor cristiano». Ejemplos: dedicar a la Biblia parte del tiempo que va a las pantallas, reconciliarse con alguien, usar las redes para compartir esperanza y no polémica, apoyar la misión con recursos, priorizar a la familia. Recuerda que la espera de Juan fue activa: dio testimonio aun desterrado. Evita que la respuesta se vuelva miedo o ansiedad; el Apocalipsis termina con «Sí, ven, Señor Jesús» (22:20), un deseo, no un temor.</p>")
+    },
+
+    /* 7 ---------------- LA VOZ PROFÉTICA EN EL TIEMPO DEL FIN */
+    {
+      tag: "Tema 6",
+      title: "La voz profética en el tiempo del fin",
+      html:
+        "<p class=\"lead\">Si Dios habló antes del diluvio, en la opresión, en la apostasía, en el exilio y en la espera de la iglesia primitiva, ¿no es lógico que hable antes del momento más crucial de todos: la segunda venida de Cristo?</p>" +
+        v("JOEL 2:28", "«Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones.»") +
+        "<p>Pedro aplicó esta profecía al Pentecostés y la ubicó «en los postreros días» (Hech. 2:17). Y Apocalipsis describe al pueblo remanente como los que «guardan los mandamientos de Dios y tienen el testimonio de Jesucristo» (Apoc. 12:17), que es «el espíritu de la profecía» (19:10).</p>" +
+        "<h2 class=\"section-h\">Momentos cruciales del movimiento adventista</h2>" +
+        "<p>La historia adventista muestra el mismo patrón que la historia bíblica. En cada momento decisivo, Dios habló por medio de Elena de White:</p>" +
+        "<ul class=\"marks\"><li>1844, el gran chasco: su primera visión, en diciembre, consoló a los creyentes decepcionados mostrándoles al pueblo de Dios en camino a la ciudad celestial.</li><li>1848, las publicaciones: animó a su esposo a iniciar una pequeña publicación que, según la visión, llegaría a ser como rayos de luz que darían la vuelta al mundo.</li><li>1863, la organización: cuando algunos se oponían a organizarse, su consejo ayudó a dar el paso. El 21 de mayo de 1863 nació oficialmente la Iglesia Adventista del Séptimo Día.</li><li>1863 y 1865, la salud: dos visiones transformaron el estilo de vida de un pueblo que en su mayoría no vivía de forma saludable.</li><li>Décadas de 1870 a 1890, la educación: su filosofía de educación integral dio origen a escuelas y universidades en todo el mundo.</li><li>1888, la justicia por la fe: insistió en el lugar central de la gracia y la justicia de Cristo en un pueblo que corría el riesgo de enfatizar la ley sin el evangelio.</li><li>1901 a 1903, la reorganización: ayudó a reestructurar la iglesia para que pudiera cumplir mejor su misión mundial.</li></ul>" +
+        e(["«La verdadera educación significa más que la prosecución de un determinado curso de estudio. Significa más que una preparación para la vida actual. Abarca todo el ser, y todo el período de la existencia accesible al hombre. Es el desarrollo armonioso de las facultades físicas, mentales y espirituales.»"], "La educación, p. 13") +
+        "<p>La iglesia que conocemos (sus escuelas, sus hospitales, su obra de publicaciones, su mensaje de salud, su organización mundial) no se entiende sin ese ministerio. Fue la voz de Dios en momentos críticos, como lo fueron Noé, Débora, Elías y Juan.</p>" +
+        il("El faro", "Un faro no navega por el barco ni reemplaza el mapa. Su luz aparece justo en los tramos peligrosos de la costa, donde un error sería fatal. El capitán sigue usando su carta náutica; el faro le confirma dónde está y lo aleja de las rocas.", "Toda comparación simplifica. El don profético no es solo para emergencias: también instruye, consuela y edifica en tiempos tranquilos. Y como vimos en la Lección 9, su luz siempre conduce de vuelta a la Escritura, que sigue siendo el mapa.") +
+        "<h2 class=\"section-h\">Mucha luz, mucha responsabilidad</h2>" +
+        v("LUCAS 12:48", "«Mas el que sin conocerla hizo cosas dignas de azotes, será azotado poco; porque a todo aquel a quien se haya dado mucho, mucho se le demandará; y al que mucho se le haya confiado, más se le pedirá.»") +
+        "<p>Tenemos más luz que Noé, Débora o Elías: tenemos toda la Biblia, la historia de su cumplimiento y un don profético en nuestra propia historia. La pregunta no es si Dios ha hablado. La pregunta es qué estamos haciendo con lo que ya nos dijo. Muchas veces la respuesta honesta es: indiferencia. Conocemos la verdad, pero hay incoherencia entre lo que creemos y cómo vivimos.</p>" +
+        q("Dios usó el don profético para organizar la iglesia, promover la salud, crear escuelas y aclarar la justicia por la fe. ¿Qué nos dice esa variedad sobre el propósito del don? ¿Es solo para predecir el futuro?", "<p>La variedad muestra que el don profético es principalmente pastoral: guía, corrige, consuela, organiza y forma. Predecir es solo una parte, como vimos con los profetas bíblicos. Ayuda a ver que muchas cosas que hoy damos por sentadas en la iglesia (el colegio, el hospital, el mensaje de salud) son frutos de ese don. Corrige la idea de que Elena de White solo escribió sobre el tiempo del fin o sobre reglas; su tema central fue Cristo y la salvación.</p>") +
+        q("Si tenemos tanta luz sobre lo que Dios hizo, hace y hará, ¿cuál es el mayor riesgo para nuestra generación: la ignorancia, la incredulidad o la indiferencia? ¿Por qué?", "<p>Deja que el grupo argumente, pero lleva la conversación hacia la indiferencia: es el riesgo de Laodicea (Apoc. 3:15-17), que no niega nada pero tampoco arde por nada. La ignorancia se cura estudiando; la incredulidad, con evidencia; la indiferencia es más difícil porque no se siente como un problema. Termina con Santiago 1:22: ser hacedores de la Palabra y no solo oidores.</p>")
+    },
+
+    /* 8 ---------------- LLEVA LA PRUEBA A TU SEMANA */
+    {
+      tag: "Aplicación",
+      title: "Lleva la prueba a tu semana",
+      html:
+        "<p class=\"lead\">Probar a los profetas no es un ejercicio teórico: lo hacemos cada vez que decidimos qué escuchar, qué creer y qué compartir.</p>" +
+        ap("Para esta semana", ["Identifica un área donde estás «cojeando entre dos pensamientos». Escríbela en privado y ora específicamente por ella cada día, pidiendo valor para decidir.", "Piensa en una advertencia que Dios te ha repetido (por medio de la Biblia, tu conciencia o alguien cercano) y da un paso concreto de obediencia antes del próximo sábado, como Noé, sin esperar a ver las consecuencias.", "Lee Apocalipsis 1 a 3 durante la semana. En cada mensaje a las iglesias, subraya una advertencia y una promesa. Fíjate cómo se presenta Jesús en cada carta.", "Anima a alguien que está enfrentando sus propios «carros de hierro». Envíale un mensaje con la pregunta de Débora: «¿No ha salido Jehová delante de ti?»."])
+    },
+
+    /* 9 ---------------- DIOS HABLA PARA QUE RESPONDAMOS */
+    {
+      tag: "Cierre",
+      title: "Dios habla para que respondamos",
+      html:
+        "<p class=\"lead\">Esta semana recorrimos los momentos más decisivos de la historia sagrada. Noé recibió una advertencia y actuó. Débora recibió dirección y la comunicó con fe. Elías llamó a un pueblo dividido a decidir. Los profetas del exilio insistieron en el arrepentimiento y mantuvieron viva la esperanza. Juan recibió la revelación para sostener a una iglesia que aprendía a esperar.</p>" +
+        "<p>En cada caso, Dios habló porque quería una respuesta. Y también nosotros vivimos un momento decisivo. Quizás nunca recibamos una visión como Juan, pero ya recibimos el testimonio que Dios decidió preservar para nosotros. La pregunta que queda es la misma para todos: ¿qué estoy haciendo con la luz que ya tengo?</p>" +
+        key("Dios habla en los momentos decisivos porque quiere una respuesta: escuchar es el comienzo; obedecer a tiempo es la meta.") +
+        "<div class=\"closing-prompt\"><p>«Bienaventurado el que lee, y los que oyen las palabras de esta profecía, y guardan las cosas en ella escritas; porque el tiempo está cerca.» — Apocalipsis 1:3</p></div>"
+    }
+  ];
+
+  var current = 0;
+  var total = pages.length;
+
+  var contentInner = document.getElementById('contentInner');
+  var pageTitle = document.getElementById('pageTitle');
+  var sectionLabel = document.getElementById('sectionLabel');
+  var pageCounterTop = document.getElementById('pageCounterTop');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var tocBtn = document.getElementById('tocBtn');
+  var tocClose = document.getElementById('tocClose');
+  var tocOverlay = document.getElementById('tocOverlay');
+  var tocList = document.getElementById('tocList');
+  var contentScroll = document.getElementById('contentScroll');
+
+  function buildToc(){
+    tocList.innerHTML = '';
+    pages.forEach(function(p, i){
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.innerHTML = '<span class="n">' + (i+1).toString().padStart(2,'0') + '</span><span>' + p.title + '</span>';
+      if(i === current) btn.classList.add('active');
+      btn.addEventListener('click', function(){ goTo(i); closeToc(); });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  function render(){
+    var p = pages[current];
+    pageTitle.textContent = p.title;
+    sectionLabel.textContent = p.tag;
+    pageCounterTop.textContent = (current+1) + ' / ' + total;
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    contentInner.innerHTML = p.html;
+    contentInner.classList.remove('fade-in');
+    void contentInner.offsetWidth;
+    contentInner.classList.add('fade-in');
+    contentScroll.scrollTop = 0;
+
+    prevBtn.disabled = (current === 0);
+    if(current === total - 1){ nextBtn.textContent = 'Reiniciar ↺'; }
+    else if(current === 0){ nextBtn.textContent = 'Comenzar →'; }
+    else { nextBtn.textContent = 'Siguiente ›'; }
+
+    var startBtn = document.getElementById('startBtn');
+    if(startBtn){ startBtn.addEventListener('click', function(){ goTo(current+1); }); }
+
+    try{ history.replaceState(null, '', '#p' + (current+1)); }catch(err){}
+    buildToc();
+  }
+
+  function goTo(i){
+    if(i < 0) i = 0;
+    if(i > total - 1) i = total - 1;
+    current = i;
+    render();
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+  nextBtn.addEventListener('click', function(){
+    if(current === total - 1){ goTo(0); } else { goTo(current + 1); }
+  });
+
+  tocBtn.addEventListener('click', function(){ tocOverlay.classList.add('open'); });
+  tocClose.addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', function(ev){ if(ev.target === tocOverlay) closeToc(); });
+  function closeToc(){ tocOverlay.classList.remove('open'); }
+
+  contentInner.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.answer-toggle');
+    if(!btn) return;
+    var panel = document.getElementById(btn.getAttribute('data-answer'));
+    if(!panel) return;
+    var opening = !panel.classList.contains('open');
+    panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    btn.textContent = opening ? 'Ocultar respuesta' : 'Ver respuesta orientativa';
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ closeToc(); return; }
+    if(tocOverlay.classList.contains('open')) return;
+    if(ev.key === 'ArrowRight') goTo(current+1);
+    if(ev.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  var tx = null, ty = null;
+  contentScroll.addEventListener('touchstart', function(ev){
+    tx = ev.changedTouches[0].clientX;
+    ty = ev.changedTouches[0].clientY;
+  }, {passive:true});
+  contentScroll.addEventListener('touchend', function(ev){
+    if(tx === null) return;
+    var dx = ev.changedTouches[0].clientX - tx;
+    var dy = ev.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2){
+      if(dx < 0) goTo(current+1); else goTo(current-1);
+    }
+    tx = null; ty = null;
+  }, {passive:true});
+
+  var start = 0;
+  var m = /^#p(\d+)$/.exec(location.hash || '');
+  if(m){ start = Math.max(0, Math.min(total-1, parseInt(m[1],10) - 1)); }
+  current = start;
+  render();
+})();
+</script>
+</body>
+</html>

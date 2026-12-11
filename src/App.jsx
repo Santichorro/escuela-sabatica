@@ -146,6 +146,14 @@ const lecciones = [
     pasaje: '1 Juan 4:1',
     archivo: '/lecciones/2026/T4/26_04_09 Poniendo a prueba a los profetas.html',
   },
+  {
+    anio: 2026,
+    trimestre: 4,
+    numero: 11,
+    titulo: 'Manifestación profética en momentos cruciales',
+    pasaje: 'Amós 3:7',
+    archivo: '/lecciones/2026/T4/26_04_11 Manifestacion profetica en momentos cruciales.html',
+  },
 ]
 
 const leccionesOrdenadas = [...lecciones].sort(
