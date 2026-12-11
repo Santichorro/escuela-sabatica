@@ -146,6 +146,15 @@ const lecciones = [
     pasaje: '1 Juan 4:1',
     archivo: '/lecciones/2026/T4/26_04_09 Poniendo a prueba a los profetas.html',
   },
+  // La lección 10 no se preparó por causas externas. Se muestra en la
+  // biblioteca para que la numeración no quede con un hueco, pero sin enlace.
+  {
+    anio: 2026,
+    trimestre: 4,
+    numero: 10,
+    titulo: 'Lección no publicada',
+    nota: 'No se hizo por causas externas.',
+  },
   {
     anio: 2026,
     trimestre: 4,
@@ -190,6 +199,23 @@ function Header() {
 }
 
 function LessonRow({ leccion }) {
+  if (!leccion.archivo) {
+    return (
+      <li className="row row--off">
+        <div className="row__static">
+          <span className="row__num" aria-hidden="true">{num(leccion.numero)}</span>
+          <span className="row__main">
+            <span className="row__title">
+              <span className="sr-only">Lección {leccion.numero}: </span>
+              {leccion.titulo}
+            </span>
+            <span className="row__pasaje row__nota">{leccion.nota}</span>
+          </span>
+        </div>
+      </li>
+    )
+  }
+
   return (
     <li className="row">
       <a className="row__link" href={encodeURI(leccion.archivo)}>
@@ -421,7 +447,7 @@ function Landing() {
     { scope }
   )
 
-  const masReciente = leccionesOrdenadas[0]
+  const masReciente = leccionesOrdenadas.find((l) => l.archivo)
 
   return (
     <div ref={scope}>
@@ -503,12 +529,12 @@ function Landing() {
                   <h3 className="shelf__title">
                     {g.trimestre}º trimestre <span>{g.anio}</span>
                   </h3>
-                  <p className="shelf__count">{plural(g.lecciones.length, 'lección', 'lecciones')}</p>
+                  <p className="shelf__count">{plural(g.lecciones.filter((l) => l.archivo).length, 'lección', 'lecciones')}</p>
                   <span className="shelf__rule" data-rule aria-hidden="true" />
                 </div>
                 <ol className="rows">
                   {g.lecciones.map((l) => (
-                    <LessonRow key={l.archivo} leccion={l} />
+                    <LessonRow key={l.archivo ?? `${l.anio}-${l.trimestre}-${l.numero}`} leccion={l} />
                   ))}
                 </ol>
               </div>
