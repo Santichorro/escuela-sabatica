@@ -163,6 +163,14 @@ const lecciones = [
     pasaje: 'Amós 3:7',
     archivo: '/lecciones/2026/T4/26_04_11 Manifestacion profetica en momentos cruciales.html',
   },
+  {
+    anio: 2026,
+    trimestre: 4,
+    numero: 12,
+    titulo: 'Revelaciones proféticas del fin de los tiempos',
+    pasaje: 'Joel 2:28, 29',
+    archivo: '/lecciones/2026/T4/26_04_12 Revelaciones profeticas del fin de los tiempos.html',
+  },
 ]
 
 const leccionesOrdenadas = [...lecciones].sort(

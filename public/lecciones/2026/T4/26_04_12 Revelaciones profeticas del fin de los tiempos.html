@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revelaciones proféticas del fin de los tiempos — Lección 12</title>
+<meta name="theme-color" content="#181517">
+<link rel="preload" href="../../fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../leccion.css">
+<script>
+  // Esqueleto de carga: la lección se dibuja con su geometría real y cada
+  // texto se muestra como una barra gris en su posición exacta. Cuando las
+  // fuentes están listas (y tras un mínimo breve) aparece el contenido.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('sk', 'sk-wait', 'is-loading');
+    var MIN = 450, MAX_FONTS = 2000;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+    var dom = new Promise(function (ok) {
+      if (document.readyState !== 'loading') ok();
+      else document.addEventListener('DOMContentLoaded', ok);
+    });
+    // Se piden explícitamente las fuentes que usa la lección; si no, el
+    // navegador puede darlas por "listas" antes de empezar a descargarlas.
+    var fonts = dom.then(function () {
+      if (!document.fonts || !document.fonts.load) return null;
+      var faces = ['400 16px "Outfit Variable"', '600 16px "Outfit Variable"',
+                   '400 16px "Newsreader Variable"', 'italic 400 16px "Newsreader Variable"'];
+      var loads = Promise.all(faces.map(function (f) { return document.fonts.load(f); }))
+        .then(function () { return document.fonts.ready; });
+      return Promise.race([loads, wait(MAX_FONTS)]);
+    });
+    // Mientras llegan las fuentes no se muestra nada: así el esqueleto ya
+    // tiene el tamaño definitivo y no se mueve.
+    fonts.then(function () { root.classList.remove('sk-wait'); });
+    Promise.all([fonts, wait(MIN)]).then(function () {
+      requestAnimationFrame(function () {
+        // La animación de entrada de la página desplazaría el contenido.
+        var fi = document.querySelectorAll('.fade-in');
+        for (var i = 0; i < fi.length; i++) fi[i].classList.remove('fade-in');
+        root.classList.remove('is-loading');
+        setTimeout(function () { root.classList.remove('sk'); }, reduce ? 0 : 450);
+      });
+    });
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-row">
+      <a class="back-link" href="/#biblioteca" aria-label="Volver a la biblioteca"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span class="back-link__text" aria-hidden="true">Biblioteca</span></a>
+      <div>
+        <span class="eyebrow" id="sectionLabel">Lección 12</span>
+        <h1 class="page-title" id="pageTitle">Portada</h1>
+      </div>
+      <span class="page-counter" id="pageCounterTop"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="content-scroll" id="contentScroll">
+    <div class="content-inner" id="contentInner"></div>
+  </div>
+
+  <footer class="app-footer">
+    <button class="nav-btn" id="prevBtn">‹ Anterior</button>
+    <button class="toc-btn" id="tocBtn" aria-label="Índice"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+    <button class="nav-btn nav-btn--primary" id="nextBtn">Siguiente ›</button>
+  </footer>
+
+  <div class="toc-overlay" id="tocOverlay">
+    <div class="toc-panel">
+      <div class="toc-head">
+        <span>Índice de la lección</span>
+        <button id="tocClose" aria-label="Cerrar"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+      </div>
+      <ul id="tocList"></ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+  var qn = 0;
+
+  function v(label, text){
+    return '<div class="verse-block"><span class="block-label">' + label + '</span><blockquote>' + text + '</blockquote></div>';
+  }
+  function e(paras, cite, note){
+    if(typeof paras === 'string'){ paras = [paras]; }
+    var inner = paras.map(function(t){ return '<blockquote>' + t + '</blockquote>'; }).join('');
+    return '<div class="egw-block"><span class="block-label">ESPÍRITU DE PROFECÍA</span>' + inner + '<cite>' + cite + '</cite>' +
+      (note ? '<p class="block-note"><b>Nota para el maestro:</b> ' + note + '</p>' : '') + '</div>';
+  }
+  function q(question, answer){
+    qn++;
+    var id = 'a' + qn;
+    return '<div class="question-card">' +
+      '<span class="question-label">PREGUNTA ' + qn + ' PARA DISCUSIÓN</span>' +
+      '<p class="question-text">' + question + '</p>' +
+      '<button class="answer-toggle" aria-expanded="false" data-answer="' + id + '">Ver respuesta orientativa</button>' +
+      '<div class="answer-panel" id="' + id + '"><span class="who">GUÍA PARA EL MAESTRO</span>' + answer + '</div>' +
+    '</div>';
+  }
+
+
+  // Bloques añadidos desde la lección 9: estudio de palabra, ilustración,
+  // aplicación práctica e idea central (estilos en leccion.css).
+  function w(lang, term, orig, code, body){
+    return '<div class="word-block"><span class="block-label">ESTUDIO DE PALABRA · ' + lang.toUpperCase() + '</span>' +
+      '<p class="word-term"><span class="word-translit">' + term + '</span> <span class="word-orig" lang="' + code + '">' + orig + '</span></p>' +
+      '<p>' + body + '</p></div>';
+  }
+  function il(title, text, limit){
+    return '<div class="illus-block"><span class="block-label">ILUSTRACIÓN</span><h3>' + title + '</h3><p>' + text + '</p>' +
+      (limit ? '<div class="illus-limit"><span class="block-label">LÍMITE DE LA ILUSTRACIÓN</span><p>' + limit + '</p></div>' : '') + '</div>';
+  }
+  function ap(title, items){
+    return '<div class="apply-block"><span class="block-label">APLICACIÓN PRÁCTICA</span><h3>' + title + '</h3><ol class="steps">' +
+      items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ol></div>';
+  }
+  function key(text){
+    return '<div class="key-idea"><span class="block-label">IDEA CENTRAL</span><p>' + text + '</p></div>';
+  }
+
+
+  var pages = [
+
+    /* 0 ---------------- PORTADA */
+    {
+      tag: "Lección 12 · 4to trimestre 2026",
+      title: "Portada",
+      html:
+        "<div class=\"cover\"><span class=\"kicker\">4TO TRIMESTRE 2026 · LECCIÓN 12</span><h1>Revelaciones proféticas del fin de los tiempos</h1><p class=\"subtitle\">¿Tiene fecha de vencimiento el don profético? Joel anunció lo contrario: antes del gran día del Señor, Dios derramaría su Espíritu sobre toda carne. Pentecostés fue el comienzo; la lluvia tardía será el final.</p><div class=\"memory-verse\">«Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.»<cite>Joel 2:28, 29 — Texto para memorizar</cite></div><p class=\"readings\"><b>Lee para el estudio de esta semana:</b> Joel 2:28-32; Hechos 2:1-21; Efesios 4:11-14; Apocalipsis 12:17; 19:10; Hechos 2:36-42.</p><button class=\"start-btn\" id=\"startBtn\">Comenzar la clase →</button></div>"
+    },
+
+    /* 1 ---------------- ¿TIENE FECHA DE VENCIMIENTO? */
+    {
+      tag: "Punto de partida",
+      title: "¿Tiene fecha de vencimiento?",
+      html:
+        "<p class=\"lead\">Algunas leyes incluyen una «cláusula de caducidad»: una fecha en que dejan de regir automáticamente. Se usan, por ejemplo, para medidas de emergencia que solo tienen sentido mientras dura el peligro.</p>" +
+        "<p>La pregunta de esta semana es si el don profético tenía una cláusula así. Muchos cristianos sinceros creen que sí: que los profetas fueron necesarios mientras se escribía la Biblia y que, cerrado el canon, el don se apagó con los apóstoles. Esta pregunta, quizás la más importante del trimestre, toca directamente la identidad y la misión del pueblo adventista.</p>" +
+        "<p>La semana pasada vimos que Dios habló en cada momento crucial de la historia. Si el tiempo del fin es el momento más decisivo de todos, ¿lo lógico sería que Dios guardara silencio justo entonces? Joel responde con una promesa:</p>" +
+        v("JOEL 2:28, 29", "«Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones. Y también sobre los siervos y sobre las siervas derramaré mi Espíritu en aquellos días.»") +
+        w("Hebreo", "shafák", "שָׁפַךְ", "he", "«Derramar» es shafák: vaciar un recipiente, verter agua sin medida. No describe un goteo cuidadoso, sino un cántaro volcado. Es la misma imagen que usa Ezequiel cuando Dios promete: «habré derramado de mi Espíritu sobre la casa de Israel» (Ezeq. 39:29). Joel no anuncia una presencia mínima del Espíritu al final de la historia, sino una abundancia.") +
+        e(["«En su palabra, Dios ha dado a los hombres el conocimiento necesario para la salvación. Las Santas Escrituras deben ser aceptadas como dotadas de autoridad absoluta y como revelación infalible de su voluntad… Del mismo modo, cerrado ya el Canon de las Escrituras, el Espíritu Santo debía llevar adelante su obra de esclarecimiento, de amonestación y consuelo en bien de los hijos de los hombres.»"], "La fe por la cual vivo, p. 295") +
+        "<p>Fíjate en el equilibrio: la Biblia tiene autoridad absoluta, y el cierre del canon no apagó la voz del Espíritu. Esta semana estudiaremos la promesa de Joel, su cumplimiento en Pentecostés, la permanencia de los dones, la marca del pueblo del fin y la lluvia tardía. Y una idea nos acompañará todo el tiempo: si Dios da luz adicional antes de un momento decisivo, esa luz también aumenta nuestra responsabilidad.</p>" +
+        q("Si alguien te dice: «Los profetas terminaron con los apóstoles; ya tenemos la Biblia completa», ¿cómo responderías usando la Biblia, sin descalificar a la persona?", "<p>Busca que el grupo reconozca lo que esa persona defiende bien: la suficiencia de la Escritura, que también creemos. Luego, que encuentre en la Biblia que no hay ninguna «cláusula de caducidad»: Joel ubica el derramamiento «antes que venga el día grande y espantoso de Jehová» (Joel 2:31), Efesios 4:13 dice que los dones siguen «hasta que» la iglesia madure, y Apocalipsis 12:17 marca al pueblo del fin con el testimonio de Jesús. Corrige la idea de que aceptar el don profético compite con la Biblia: el verdadero don siempre se somete a ella (Isa. 8:20).</p>")
+    },
+
+    /* 2 ---------------- LA PROMESA DE JOEL: SOBRE TODA CARNE */
+    {
+      tag: "Tema 1",
+      title: "La promesa de Joel: sobre toda carne",
+      html:
+        "<p class=\"lead\">Joel profetizó siglos antes de Cristo, durante una crisis agrícola: una plaga de langostas había arrasado el país. En medio de la ruina, Dios no solo prometió restaurar las cosechas; prometió derramar su Espíritu.</p>" +
+        v("JOEL 2:30-32", "«Y daré prodigios en el cielo y en la tierra, sangre, y fuego, y columnas de humo. El sol se convertirá en tinieblas, y la luna en sangre, antes que venga el día grande y espantoso de Jehová. Y todo aquel que invocare el nombre de Jehová será salvo; porque en el monte de Sion y en Jerusalén habrá salvación, como ha dicho Jehová, y entre el remanente al cual él habrá llamado.»") +
+        "<p>Los estudiosos distinguen dos estilos de profecía. La clásica habla de naciones y fechas concretas, como cuando Jeremías anuncia setenta años de cautiverio (Jer. 25:11). La apocalíptica usa símbolos y señales cósmicas y mira mucho más allá de la generación del profeta, como Daniel 7. Joel 2:28-32 tiene rasgos de la segunda: su horizonte es «el día grande y espantoso de Jehová».</p>" +
+        w("Hebreo", "kol basár", "כָּל־בָּשָׂר", "he", "«Toda carne» es una expresión que abarca a la humanidad en su fragilidad. Joel la desglosa enseguida en parejas que cruzan todas las barreras de su época: hijos e hijas (género), ancianos y jóvenes (edad), siervos y siervas (clase social). En el antiguo Israel, el don profético era excepcional. Moisés había soñado con algo así: «Ojalá todo el pueblo de Jehová fuese profeta, y que Jehová pusiera su espíritu sobre ellos» (Núm. 11:29). Joel anuncia que ese deseo se cumplirá.") +
+        "<p>El don no sería exclusivo de una élite religiosa. Una sirvienta, un anciano, un joven sin estudios: todos podrían ser alcanzados. Y nota algo que encaja con lo que estudiamos este trimestre: Dios llamó a mujeres como profetisas, y la promesa de Joel incluye explícitamente a «vuestras hijas» y «las siervas».</p>" +
+        "<h2 class=\"section-h\">Señales en el cielo</h2>" +
+        "<p>Jesús usó las mismas imágenes de Joel en su discurso sobre el fin: «el sol se oscurecerá, y la luna no dará su resplandor, y las estrellas caerán del cielo» (Mat. 24:29). Y Juan las ve al abrirse el sexto sello:</p>" +
+        v("APOCALIPSIS 6:12, 13", "«Miré cuando abrió el sexto sello, y he aquí hubo un gran terremoto; y el sol se puso negro como tela de cilicio, y la luna se volvió toda como sangre; y las estrellas del cielo cayeron sobre la tierra, como la higuera deja caer sus higos cuando es sacudida por un fuerte viento.»") +
+        "<p>Los pioneros adventistas vieron en estas señales una secuencia histórica: el terremoto de Lisboa (1 de noviembre de 1755), el «día oscuro» en el noreste de Estados Unidos (19 de mayo de 1780), con una luna rojiza esa noche, y la gran lluvia de estrellas del 13 de noviembre de 1833. Para ellos fueron señales de que el reloj profético había entrado en su última hora. Joel 3:15, 16 describe además otras señales, cuando «temblarán los cielos y la tierra», ya en el momento mismo de la venida de Cristo.</p>" +
+        il("Las luces del aeropuerto", "Cuando un avión se acerca de noche, la pista se ilumina en secuencia: primero luces lejanas, después las de aproximación, al final las del borde de la pista. Ninguna de esas luces es el aterrizaje, pero cada una le dice al piloto que el destino está cerca.", "La comparación tiene límites. Las señales no están para calcular la fecha exacta del regreso de Cristo, que nadie conoce (Mat. 24:36). Y no conviene construir la fe sobre la interpretación de un evento histórico aislado: el propósito de las señales es despertar y preparar, no alimentar especulaciones.") +
+        "<p>Pero lo más importante del pasaje no son las señales, sino el versículo 32: «todo aquel que invocare el nombre de Jehová será salvo». En medio de los prodigios cósmicos, la profecía termina con una invitación abierta a todos.</p>" +
+        q("Joel dice que el Espíritu sería derramado sobre hijos e hijas, ancianos y jóvenes, siervos y siervas. ¿Qué barreras de nuestra iglesia local o de nuestra sociedad desafía esta promesa? ¿Dónde estamos limitando a quién puede usar Dios?", "<p>Busca ejemplos concretos y honestos: jóvenes a los que solo se les da la música o la decoración, ancianos que sienten que ya no tienen lugar, personas sin estudios o de bajos recursos que nunca son tenidas en cuenta, hermanas con dones que no se aprovechan. Ayuda a ver que Joel no habla de cargos, sino de a quién Dios elige usar. Corrige la idea de que la promesa significa que todos serán profetas como Elena de White; habla de un derramamiento amplio del Espíritu y de sus dones.</p>") +
+        q("¿Por qué crees que la profecía de Joel pone juntas las señales cósmicas y la frase «todo aquel que invocare el nombre de Jehová será salvo»? ¿Qué pasa cuando alguien se queda solo con las señales?", "<p>Las señales sin la invitación producen miedo, especulación y gráficos de fechas; la invitación sin las señales pierde urgencia. Joel une las dos: el fin se acerca, y hay salvación para todos los que acudan a Dios. Puedes mencionar el riesgo de los contenidos en redes que convierten cada noticia en una «señal del fin» sin llevar a nadie a Cristo. El propósito de la profecía es la salvación, no el espectáculo.</p>")
+    },
+
+    /* 3 ---------------- PENTECOSTÉS: LA LLUVIA TEMPRANA */
+    {
+      tag: "Tema 2",
+      title: "Pentecostés: la lluvia temprana",
+      html:
+        "<p class=\"lead\">Cincuenta días después de la resurrección, los discípulos estaban reunidos «unánimes juntos». Entonces ocurrió algo que nadie pudo ignorar.</p>" +
+        v("HECHOS 2:1-4", "«Cuando llegó el día de Pentecostés, estaban todos unánimes juntos. Y de repente vino del cielo un estruendo como de un viento recio que soplaba, el cual llenó toda la casa donde estaban sentados; y se les aparecieron lenguas repartidas, como de fuego, asentándose sobre cada uno de ellos. Y fueron todos llenos del Espíritu Santo, y comenzaron a hablar en otras lenguas, según el Espíritu les daba que hablasen.»") +
+        "<p>Personas de quince regiones distintas escucharon el mensaje cada una en su propio idioma (Hech. 2:8-11). El don de lenguas fue un don de idiomas reales al servicio de la misión. Pero algunos buscaron una explicación natural: «Están llenos de mosto» (2:13). Hombres borrachos hablando de repente idiomas extranjeros: la explicación era más difícil de creer que el milagro. A veces el corazón prefiere cualquier explicación antes que aceptar que Dios está actuando.</p>" +
+        v("HECHOS 2:16-18", "«Mas esto es lo dicho por el profeta Joel: Y en los postreros días, dice Dios, derramaré de mi Espíritu sobre toda carne, y vuestros hijos y vuestras hijas profetizarán; vuestros jóvenes verán visiones, y vuestros ancianos soñarán sueños; y de cierto sobre mis siervos y sobre mis siervas en aquellos días derramaré de mi Espíritu, y profetizarán.»") +
+        "<p>Pedro dijo claramente: «esto es lo dicho por el profeta Joel». Pentecostés fue un cumplimiento real. Pero no completo. Aunque Pedro podía recordar que el sol se había oscurecido durante la crucifixión (Mar. 15:33), no se vio a escala mundial una luna de sangre ni llegó el día del Señor. La clave está en el mismo libro de Joel:</p>" +
+        v("JOEL 2:23", "«Vosotros también, hijos de Sion, alegraos y gozaos en Jehová vuestro Dios; porque os ha dado la primera lluvia a su tiempo, y hará descender sobre vosotros lluvia temprana y tardía como al principio.»") +
+        w("Hebreo", "yoréh · malqósh", "יוֹרֶה · מַלְקוֹשׁ", "he", "En Israel había dos temporadas de lluvia. La yoréh o temprana caía en otoño (octubre y noviembre): ablandaba la tierra seca y hacía germinar la semilla. La malqósh o tardía caía en primavera (marzo y abril): llenaba el grano y lo maduraba para la cosecha. Sin la primera, no había planta; sin la segunda, no había cosecha. Pentecostés fue la lluvia temprana que hizo nacer la iglesia; la lluvia tardía madurará la cosecha final antes del regreso de Cristo.") +
+        e(["«La gran obra de evangelización no terminará con menor manifestación del poder divino que la que marcó el principio de ella. Las profecías que se cumplieron en tiempo de la efusión de la lluvia temprana, al principio del ministerio evangélico, deben volverse a cumplir en tiempo de la lluvia tardía, al fin de dicho ministerio.»"], "The Faith I Live By, p. 332; parcialmente en La fe por la cual vivo, p. 334 (según cita el folleto)") +
+        "<h2 class=\"section-h\">La temprana no es opcional</h2>" +
+        "<p>Pedro también habló de esa segunda etapa en su siguiente sermón:</p>" +
+        v("HECHOS 3:19, 20", "«Así que, arrepentíos y convertíos, para que sean borrados vuestros pecados; para que vengan de la presencia del Señor tiempos de refrigerio, y él envíe a Jesucristo, que os fue antes anunciado;»") +
+        il("La semilla que se secó", "Un agricultor no puede saltarse la primera lluvia y esperar la segunda. Si la semilla no germina y crece, la lluvia de primavera caerá sobre tierra vacía. De nada sirve la lluvia que madura el grano si ya no hay planta.", "La imagen tiene un límite: el crecimiento espiritual no es automático como una estación del año. Depende de una relación diaria con Cristo (estudio, oración, testimonio) y de nuestra decisión de permitir que el Espíritu obre. Y la lluvia tardía no es una recompensa por méritos, sino un don para un pueblo dispuesto.") +
+        e(["«Mientras las personas se conformen con una teoría de la verdad, y mientras carezcan de la influencia diaria del Espíritu de Dios sobre el corazón, la cual se manifiesta en una transformación evidente del carácter, se estarán privando de los requisitos que los capacitarían para una mayor eficacia en la obra del Maestro.»"], "El Cristo triunfante, p. 371") +
+        "<p>Elena de White advirtió además de dos peligros opuestos: caer en un proceso de «excitación humana», y ser de los que, con un corazón frío, critican toda obra del Espíritu como «fanatismo» (El Cristo triunfante, p. 371). La lluvia tardía no se fabrica con emociones, pero tampoco se recibe con desconfianza.</p>" +
+        q("Los discípulos pasaron diez días orando «unánimes» antes de Pentecostés (Hech. 1:14). Antes de eso habían discutido quién sería el mayor. ¿Qué cambió en ellos? ¿Qué nos enseña sobre la preparación para la lluvia tardía?", "<p>Antes de Pentecostés hubo humillación, reconciliación, oración y unidad: dejaron a un lado la rivalidad. El Espíritu no se derramó sobre un grupo dividido por la competencia. Conecta con la iglesia local: conflictos sin resolver, grupos que no se hablan, rivalidad por cargos. Pregunta qué tendría que pasar en nuestra iglesia para que pudiéramos orar «unánimes». Corrige la idea de que la lluvia tardía es un evento que simplemente «llegará» sin que nada cambie en nosotros.</p>") +
+        q("Algunos en Pentecostés explicaron lo sobrenatural como borrachera. ¿Por qué a veces preferimos una explicación natural, aunque sea absurda, antes que reconocer que Dios está obrando? ¿Cómo evitamos el extremo opuesto de llamar «obra del Espíritu» a cualquier emoción?", "<p>Aceptar que Dios actúa exige una respuesta; una explicación natural nos deja cómodos. Pero también existe el riesgo contrario: la excitación emocional fabricada. El criterio no es la intensidad de la experiencia, sino sus frutos y su armonía con la Biblia, lo que estudiamos en la Lección 9. Lleva al grupo a la prueba de Pentecostés: ¿exalta a Cristo, lleva al arrepentimiento, impulsa la misión?</p>")
+    },
+
+    /* 4 ---------------- DONES PARA EDIFICAR, HASTA QUE MADUREMOS */
+    {
+      tag: "Tema 3",
+      title: "Dones para edificar, hasta que maduremos",
+      html:
+        "<p class=\"lead\">Cristo no dejó a su iglesia sin recursos para cumplir su misión. El Nuevo Testamento registra cuatro listas de dones espirituales, y hay un detalle revelador: el don de profecía es el único que aparece en las cuatro.</p>" +
+        "<ul class=\"marks\"><li>Romanos 12:6-8: profecía, servicio, enseñanza, exhortación, repartir, presidir, misericordia.</li><li>1 Corintios 12:8-10: sabiduría, ciencia, fe, sanidades, milagros, profecía, discernimiento, lenguas, interpretación.</li><li>1 Corintios 12:28: apóstoles, profetas, maestros, milagros, sanidades, ayudas, administración, lenguas.</li><li>Efesios 4:11: apóstoles, profetas, evangelistas, pastores y maestros.</li></ul>" +
+        v("EFESIOS 4:11-14", "«Y él mismo constituyó a unos, apóstoles; a otros, profetas; a otros, evangelistas; a otros, pastores y maestros, a fin de perfeccionar a los santos para la obra del ministerio, para la edificación del cuerpo de Cristo, hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a un varón perfecto, a la medida de la estatura de la plenitud de Cristo; para que ya no seamos niños fluctuantes, llevados por doquiera de todo viento de doctrina, por estratagema de hombres que para engañar emplean con astucia las artimañas del error,»") +
+        w("Griego", "katartismós", "καταρτισμός", "el", "«Perfeccionar» traduce una palabra de oficio. El verbo de la misma familia, katartízō, describe a Santiago y Juan cuando «remendaban sus redes» (Mar. 1:19), y en medicina se usaba para colocar un hueso dislocado en su lugar. Los dones no existen para el lucimiento de nadie: existen para reparar, ajustar y equipar a la iglesia para la misión.") +
+        "<p>Y luego viene la palabra clave: «hasta que» (mechri). Los dones seguirán funcionando hasta que la iglesia llegue a la unidad de la fe y a la plena estatura de Cristo. Basta mirar a la iglesia cristiana de hoy, dividida y llevada por «todo viento de doctrina», para saber que todavía no llegamos. Si el propósito de los dones sigue sin cumplirse, los dones siguen siendo necesarios.</p>" +
+        "<p>Hay otro argumento sencillo: la Biblia advierte que en el fin habrá falsos profetas (Mat. 24:24). Nadie falsifica billetes de un país que ya no existe. Una falsificación solo tiene sentido si existe algo verdadero que imitar.</p>" +
+        e(["«La ausencia del Espíritu es lo que hace tan impotente el ministerio evangélico. Puede poseerse saber, talento, elocuencia, y todo don natural o adquirido; pero, sin la presencia del Espíritu de Dios, ningún corazón se conmoverá, ningún pecador será ganado para Cristo.»"], "Consejos para la iglesia, pp. 178-180") +
+        "<h2 class=\"section-h\">No espectadores, sino participantes</h2>" +
+        "<p>El don de profecía es uno entre muchos. No todos son profetas, pero todos tienen algún don (1 Cor. 12:7, 11). Y aquí la lección se vuelve personal: los dones no se dieron para producir espectadores en la iglesia. En muchas congregaciones unos pocos hacen casi todo, y la mayoría observa.</p>" +
+        e(["«Debemos ser guiados y controlados por el mismo Espíritu, pero, para que esto sea así, no es necesario que todos tengan los mismos dones… Dios estableció a cada miembro en el cuerpo según su beneplácito. A cada persona le asignó un lugar y una obra específica. Si usted tiene alguna duda en cuanto a la suya, ore a Dios para que lo guíe; le asignará su obra.»"], "Recibiréis poder, p. 222") +
+        il("La orquesta", "Una orquesta no suena mejor porque todos toquen el violín. Suena bien cuando cada instrumento ocupa su lugar y sigue al mismo director. Un oboe que se calla por pensar que su parte es pequeña deja un hueco que nadie más puede llenar.", "En una orquesta, los músicos ganan su lugar por audición. En la iglesia, los dones son regalos, no méritos (Efe. 4:7). Y el Director no solo coordina: también capacita a cada músico para tocar lo que le pide.") +
+        q("Efesios dice que los dones existen «hasta que» la iglesia llegue a la madurez. ¿Qué señales en la iglesia de hoy (incluida la nuestra) muestran que todavía necesitamos los dones, y en particular el don profético?", "<p>Ejemplos: divisiones doctrinales, creyentes que cambian de convicciones con cada video viral («todo viento de doctrina»), inmadurez en el trato entre hermanos, misión estancada. Ayuda a ver que el texto no apunta a la iglesia como institución abstracta, sino a cada creyente: ¿soy un niño fluctuante o estoy creciendo? Corrige la idea de que reconocer nuestra inmadurez es pesimismo: es exactamente lo que justifica que Dios siga dándonos dones.</p>") +
+        q("Si alguien de tu clase te dijera: «Yo no tengo ningún don», ¿qué le dirías a partir de 1 Corintios 12 y de la cita de Elena de White? ¿Cómo puede una persona descubrir su don?", "<p>Busca respuestas prácticas: orar pidiendo dirección, servir en distintas áreas y observar dónde hay fruto y gozo, escuchar lo que otros reconocen en nosotros, empezar por una necesidad concreta de la iglesia. Recuerda que los dones no siempre son visibles en el púlpito: la hospitalidad, la misericordia y la administración también son dones. Corrige la confusión entre talento natural y don espiritual: un don es una capacidad que el Espíritu usa para edificar a otros.</p>")
+    },
+
+    /* 5 ---------------- EL REMANENTE Y EL TESTIMONIO DE JESÚS */
+    {
+      tag: "Tema 4",
+      title: "El remanente y el testimonio de Jesús",
+      html:
+        "<p class=\"lead\">Apocalipsis 12 resume la historia del gran conflicto en un solo capítulo: la guerra en el cielo, el nacimiento de Cristo, la persecución de la iglesia, y al final, un pueblo contra el cual el dragón dirige toda su ira.</p>" +
+        v("APOCALIPSIS 12:17", "«Entonces el dragón se llenó de ira contra la mujer; y se fue a hacer guerra contra el resto de la descendencia de ella, los que guardan los mandamientos de Dios y tienen el testimonio de Jesucristo.»") +
+        "<p>El capítulo sigue una secuencia: la mujer huye al desierto por 1.260 días proféticos, es decir, 1.260 años (12:6, 14), y «la tierra ayudó a la mujer» (12:16). La interpretación adventista ubica el fin de ese período en 1798. El «resto» o remanente aparece después, en el tiempo del fin, con dos marcas: guarda los mandamientos de Dios, sábado incluido, y tiene «el testimonio de Jesucristo». ¿Qué es ese testimonio?</p>" +
+        w("Griego", "martyría Iēsoú", "μαρτυρία Ἰησοῦ", "el", "En griego, «el testimonio de Jesús» admite dos lecturas: el testimonio que damos acerca de Jesús, o el testimonio que Jesús mismo da. Hay una pista en el propio versículo: la frase es paralela a «los mandamientos de Dios», y los mandamientos no son algo que damos acerca de Dios, sino algo que viene de él. Del mismo modo, el testimonio viene de Jesús. No son simplemente personas hablando de Cristo; es Cristo hablando a su pueblo.") +
+        "<p>Y no tenemos que adivinar qué significa, porque Apocalipsis lo explica en dos pasajes paralelos:</p>" +
+        v("APOCALIPSIS 19:10", "«Yo me postré a sus pies para adorarle. Y él me dijo: Mira, no lo hagas; yo soy consiervo tuyo, y de tus hermanos que retienen el testimonio de Jesús. Adora a Dios; porque el testimonio de Jesús es el espíritu de la profecía.»") +
+        v("APOCALIPSIS 22:8, 9", "«Yo Juan soy el que oyó y vio estas cosas. Y después que las hube oído y visto, me postré para adorar a los pies del ángel que me mostraba estas cosas. Pero él me dijo: Mira, no lo hagas; porque yo soy consiervo tuyo, de tus hermanos los profetas, y de los que guardan las palabras de este libro. Adora a Dios.»") +
+        "<p>Compara las dos escenas, casi idénticas. En la primera, los hermanos de Juan son los que «retienen el testimonio de Jesús»; en la segunda, son «los profetas». Tener el testimonio de Jesús es tener el espíritu de profecía. Así como Dios habló a Israel por los profetas y a la iglesia primitiva por Juan, el pueblo del fin sería reconocible por la presencia del don profético.</p>" +
+        e(["«Cuando el fin de todas las cosas terrenales esté cerca, se encontrarán fieles creyentes capaces de discernir las señales de los tiempos… Habrá un remanente que resistirá hasta el fin.»"], "Exaltad a Jesús, p. 355") +
+        "<h2 class=\"section-h\">Mensajera, no centro</h2>" +
+        "<p>Nota también lo que hace el ángel en ambas escenas: rechaza la adoración y dirige a Juan hacia Dios. El orden correcto es: los mandamientos son de Dios, el testimonio viene de Jesús, el profeta es solo el mensajero. Por eso no hay ninguna doctrina adventista basada en Elena de White; todas se fundamentan en la Biblia. Ella misma prefería llamarse «la mensajera del Señor» antes que reclamar el título de profetisa.</p>" +
+        e(["«Ella explicó que no reclamaba el título de profetisa, no porque dudara de su llamado, sino porque su obra abarcaba más de lo que la gente entendía con ese nombre, y que se consideraba una mensajera a la que el Señor había confiado mensajes para su pueblo.»"], "Mensajes selectos, t. 1 (paráfrasis)", "Es un resumen de la idea, no una cita textual. Si quieres leer sus palabras exactas, búscalas en Mensajes selectos, t. 1, en el capítulo sobre su obra como mensajera.") +
+        "<p>Y esta identidad no es motivo de orgullo. Ser el remanente no nos hace mejores que otros cristianos: nos hace más responsables. Quien recibe más luz tiene más que compartir y más de qué dar cuenta (Luc. 12:48). Y como señala el folleto, la forma más eficaz de volver irrelevante el don profético no es atacarlo, sino dejar de leerlo.</p>" +
+        q("¿Por qué crees que en Apocalipsis 19 y 22 el ángel rechaza dos veces la adoración? ¿Qué nos enseña eso sobre cómo relacionarnos con el don profético y con los escritos de Elena de White?", "<p>Ni siquiera un ángel con un mensaje de Dios debe ocupar el lugar de Dios. Lo mismo vale para el profeta: el don es valioso, pero el mensajero no es el centro. Advierte contra dos extremos: usar las citas de Elena de White como si estuvieran por encima de la Biblia o como un arma contra otros, y despreciar el don por completo. Lleva al grupo a la pregunta práctica: cuando leo sus escritos, ¿termino más cerca de Jesús y de la Biblia?</p>") +
+        q("Ser parte del pueblo que «tiene el testimonio de Jesús», ¿nos hace superiores a otros cristianos? ¿Cómo hablar de nuestra identidad profética con humildad y sin arrogancia?", "<p>Busca que el grupo vea que la identidad del remanente es un llamado a la misión, no un título de superioridad. Hay creyentes sinceros en todas las iglesias, y Dios los ama. Lo que nos distingue es una responsabilidad: tenemos luz que debemos compartir. Ejemplos de arrogancia que debemos evitar: burlarnos de otras denominaciones, hablar de «nosotros los que sabemos», usar la profecía para ganar discusiones. Una buena actitud es la de Juan el Bautista: «Es necesario que él crezca, pero que yo mengüe» (Juan 3:30).</p>")
+    },
+
+    /* 6 ---------------- LAS MARCAS DE LA OBRA GENUINA */
+    {
+      tag: "Tema 5",
+      title: "Las marcas de la obra genuina",
+      html:
+        "<p class=\"lead\">Si Pentecostés es el modelo de la lluvia tardía, entonces sabemos qué buscar. No el estruendo ni las lenguas de fuego, sino lo que produjeron.</p>" +
+        v("HECHOS 2:36-38", "«Sepa, pues, ciertísimamente toda la casa de Israel, que a este Jesús a quien vosotros crucificasteis, Dios le ha hecho Señor y Cristo. Al oír esto, se compungieron de corazón, y dijeron a Pedro y a los otros apóstoles: Varones hermanos, ¿qué haremos? Pedro les dijo: Arrepentíos, y bautícese cada uno de vosotros en el nombre de Jesucristo para perdón de los pecados; y recibiréis el don del Espíritu Santo.»") +
+        "<p>Pedro no aprovechó el momento para decir «miren qué espiritual soy, hablo en lenguas». Su sermón entero giró en torno a Jesús: su muerte, su resurrección y su señorío. El resultado fueron tres marcas que se repetirán en la lluvia tardía:</p>" +
+        "<ul class=\"marks\"><li>Cristo exaltado: el centro del mensaje fue Jesús, no el fenómeno ni el predicador.</li><li>Arrepentimiento: la gente no solo admiró; preguntó «¿qué haremos?» y cambió de dirección.</li><li>Misión: tres mil bautizados y una comunidad que aprendía, compartía, oraba y testificaba.</li></ul>" +
+        v("HECHOS 2:41, 42", "«Así que, los que recibieron su palabra fueron bautizados; y se añadieron aquel día como tres mil personas. Y perseveraban en la doctrina de los apóstoles, en la comunión unos con otros, en el partimiento del pan y en las oraciones.»") +
+        "<p>La comunidad que nació de Pentecostés compartía sus bienes para que nadie pasara necesidad (Hech. 2:44, 45). Cuando el Espíritu obra, cambian hasta las prioridades económicas. La pregunta no es cuán extraordinaria parece una experiencia, sino qué produce.</p>" +
+        e(["«Así como la lluvia temprana fue dada para hacer crecer la preciosa semilla… la «lluvia tardía» será dada al final de dicho ministerio para hacer madurar la cosecha.»"], "El conflicto de los siglos, p. 669 (según cita el folleto)") +
+        "<h2 class=\"section-h\">Las mismas marcas en Elena de White</h2>" +
+        "<p>Esas tres marcas caracterizaron el ministerio de Elena de White. Exaltó a Cristo y las Escrituras: El Deseado de todas las gentes y El camino a Cristo son libros sobre Jesús. Llamó a una reforma profunda de la vida. E impulsó la misión: ella misma fue misionera en Europa en la década de 1880 y en Australia en la de 1890.</p>" +
+        e(["«Los adventistas del séptimo día debieran destacarse entre todos los que profesan ser cristianos en cuanto a levantar a Cristo ante el mundo… El pecador debe ser inducido a mirar al Calvario; con la sencilla fe de un niñito, debe confiar en los méritos del Salvador, aceptar su justicia, creer en su misericordia.»"], "Obreros evangélicos, p. 162") +
+        "<h2 class=\"section-h\">Pedir la lluvia</h2>" +
+        v("ZACARÍAS 10:1", "«Pedid a Jehová lluvia en la estación tardía. Jehová hará relámpagos, y os dará lluvia abundante, y hierba verde en el campo a cada uno.»") +
+        "<p>Una observación incómoda: en muchas iglesias, la mayoría de las peticiones de oración son por salud, trabajo o finanzas. Son necesarias, y Dios las escucha. Pero, ¿cuándo fue la última vez que pedimos, como congregación, el derramamiento del Espíritu Santo? Jesús prometió que el Padre «dará el Espíritu Santo a los que se lo pidan» (Luc. 11:13).</p>" +
+        e(["«Cuando el fin de todas las cosas está cerca, el celo de la iglesia actual ¿no debería exceder al de la iglesia primitiva?… ¿No debería revelarse con mayor magnitud el poder de Dios ahora, que en tiempos de los apóstoles?»"], "Recibiréis poder, p. 318") +
+        q("Las tres marcas de Pentecostés fueron: Cristo exaltado, arrepentimiento y misión. Usa esas tres marcas para evaluar con honestidad nuestra iglesia local hoy. ¿Cuál está más fuerte? ¿Cuál más débil?", "<p>Guía una autoevaluación sin culpas: el objetivo no es criticar a los líderes, sino ver dónde necesitamos al Espíritu. Ejemplos: ¿nuestros sermones y clases giran en torno a Cristo o a temas secundarios? ¿Hay espacios para el arrepentimiento y la reconciliación? ¿La iglesia crece, o solo se mantiene con los mismos de siempre? Termina convirtiendo la marca más débil en un motivo de oración para la semana.</p>") +
+        q("¿Por qué crees que en Pentecostés el Espíritu cambió también la relación de los creyentes con sus bienes? ¿Qué nos dice eso sobre cómo se vería hoy una iglesia bajo la lluvia tardía?", "<p>Ayuda a ver que el dinero es uno de los últimos lugares que entregamos a Dios, y por eso es un buen indicador de la conversión real. No se trata de que todos vendan sus casas, sino de que la misión y la necesidad del hermano pesen más que la acumulación. Conecta con lo práctico: generosidad con quienes pasan necesidad en la iglesia, apoyo a la misión, una vida más sencilla. Evita que la conversación se vuelva una recolecta o una presión económica; el centro es un corazón transformado.</p>")
+    },
+
+    /* 7 ---------------- PREPARARSE HOY PARA LA LLUVIA DE MAÑANA */
+    {
+      tag: "Aplicación",
+      title: "Prepararse hoy para la lluvia de mañana",
+      html:
+        "<p class=\"lead\">No podemos decidir cuándo caerá la lluvia tardía. Sí podemos decidir si hoy estamos permitiendo que el Espíritu obre en nosotros.</p>" +
+        ap("Para esta semana", ["Pide cada día, en oración, el derramamiento del Espíritu Santo sobre tu vida, tu familia y tu iglesia, además de tus otras peticiones. Usa Lucas 11:13 como promesa.", "Identifica un área en la que el Espíritu te está señalando un cambio (una actitud, una relación, un hábito) y da un paso concreto de arrepentimiento antes del sábado.", "Descubre o pon en práctica un don: ofrece tu ayuda en una necesidad concreta de tu iglesia que nadie esté atendiendo.", "Lee un capítulo de El camino a Cristo o de El Deseado de todas las gentes con la Biblia abierta. Al terminar, pregúntate: ¿me llevó más cerca de Jesús?"]) +
+        "<p>Y si tu iglesia tiene un grupo de oración, propón que esta semana dediquen un momento a pedir juntos, como en el aposento alto, el Espíritu prometido.</p>"
+    },
+
+    /* 8 ---------------- LA LLUVIA TEMPRANA EMPIEZA HOY */
+    {
+      tag: "Cierre",
+      title: "La lluvia temprana empieza hoy",
+      html:
+        "<p class=\"lead\">El don profético no tiene fecha de vencimiento. Joel lo prometió para los últimos días. Pentecostés fue su primer cumplimiento, la lluvia temprana que hizo nacer la iglesia. Efesios muestra que los dones siguen hasta que la iglesia madure. Apocalipsis identifica al pueblo del fin por los mandamientos de Dios y el testimonio de Jesús. Y la lluvia tardía repetirá, a mayor escala, las marcas de Pentecostés: Cristo exaltado, arrepentimiento y misión.</p>" +
+        "<p>Pero la pregunta final no es cuándo llegará la lluvia tardía, sino si estamos recibiendo hoy la temprana. El Espíritu que esperamos para mañana es el que dejamos obrar hoy. Si primero hace su obra en nosotros, después la hará a través de nosotros.</p>" +
+        key("El Espíritu que esperamos mañana es el que dejamos obrar hoy: primero en nosotros, después a través de nosotros.") +
+        "<div class=\"closing-prompt\"><p>«Y después de esto derramaré mi Espíritu sobre toda carne, y profetizarán vuestros hijos y vuestras hijas; vuestros ancianos soñarán sueños, y vuestros jóvenes verán visiones.» — Joel 2:28</p></div>"
+    }
+  ];
+
+  var current = 0;
+  var total = pages.length;
+
+  var contentInner = document.getElementById('contentInner');
+  var pageTitle = document.getElementById('pageTitle');
+  var sectionLabel = document.getElementById('sectionLabel');
+  var pageCounterTop = document.getElementById('pageCounterTop');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var tocBtn = document.getElementById('tocBtn');
+  var tocClose = document.getElementById('tocClose');
+  var tocOverlay = document.getElementById('tocOverlay');
+  var tocList = document.getElementById('tocList');
+  var contentScroll = document.getElementById('contentScroll');
+
+  function buildToc(){
+    tocList.innerHTML = '';
+    pages.forEach(function(p, i){
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.innerHTML = '<span class="n">' + (i+1).toString().padStart(2,'0') + '</span><span>' + p.title + '</span>';
+      if(i === current) btn.classList.add('active');
+      btn.addEventListener('click', function(){ goTo(i); closeToc(); });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  function render(){
+    var p = pages[current];
+    pageTitle.textContent = p.title;
+    sectionLabel.textContent = p.tag;
+    pageCounterTop.textContent = (current+1) + ' / ' + total;
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    contentInner.innerHTML = p.html;
+    contentInner.classList.remove('fade-in');
+    void contentInner.offsetWidth;
+    contentInner.classList.add('fade-in');
+    contentScroll.scrollTop = 0;
+
+    prevBtn.disabled = (current === 0);
+    if(current === total - 1){ nextBtn.textContent = 'Reiniciar ↺'; }
+    else if(current === 0){ nextBtn.textContent = 'Comenzar →'; }
+    else { nextBtn.textContent = 'Siguiente ›'; }
+
+    var startBtn = document.getElementById('startBtn');
+    if(startBtn){ startBtn.addEventListener('click', function(){ goTo(current+1); }); }
+
+    try{ history.replaceState(null, '', '#p' + (current+1)); }catch(err){}
+    buildToc();
+  }
+
+  function goTo(i){
+    if(i < 0) i = 0;
+    if(i > total - 1) i = total - 1;
+    current = i;
+    render();
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+  nextBtn.addEventListener('click', function(){
+    if(current === total - 1){ goTo(0); } else { goTo(current + 1); }
+  });
+
+  tocBtn.addEventListener('click', function(){ tocOverlay.classList.add('open'); });
+  tocClose.addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', function(ev){ if(ev.target === tocOverlay) closeToc(); });
+  function closeToc(){ tocOverlay.classList.remove('open'); }
+
+  contentInner.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.answer-toggle');
+    if(!btn) return;
+    var panel = document.getElementById(btn.getAttribute('data-answer'));
+    if(!panel) return;
+    var opening = !panel.classList.contains('open');
+    panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    btn.textContent = opening ? 'Ocultar respuesta' : 'Ver respuesta orientativa';
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ closeToc(); return; }
+    if(tocOverlay.classList.contains('open')) return;
+    if(ev.key === 'ArrowRight') goTo(current+1);
+    if(ev.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  var tx = null, ty = null;
+  contentScroll.addEventListener('touchstart', function(ev){
+    tx = ev.changedTouches[0].clientX;
+    ty = ev.changedTouches[0].clientY;
+  }, {passive:true});
+  contentScroll.addEventListener('touchend', function(ev){
+    if(tx === null) return;
+    var dx = ev.changedTouches[0].clientX - tx;
+    var dy = ev.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2){
+      if(dx < 0) goTo(current+1); else goTo(current-1);
+    }
+    tx = null; ty = null;
+  }, {passive:true});
+
+  var start = 0;
+  var m = /^#p(\d+)$/.exec(location.hash || '');
+  if(m){ start = Math.max(0, Math.min(total-1, parseInt(m[1],10) - 1)); }
+  current = start;
+  render();
+})();
+</script>
+</body>
+</html>
