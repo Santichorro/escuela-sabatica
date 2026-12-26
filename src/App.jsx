@@ -171,6 +171,14 @@ const lecciones = [
     pasaje: 'Joel 2:28, 29',
     archivo: '/lecciones/2026/T4/26_04_12 Revelaciones profeticas del fin de los tiempos.html',
   },
+  {
+    anio: 2026,
+    trimestre: 4,
+    numero: 13,
+    titulo: 'Bendiciones de la palabra profética',
+    pasaje: '2 Timoteo 3:16, 17',
+    archivo: '/lecciones/2026/T4/26_04_13 Bendiciones de la palabra profetica.html',
+  },
 ]
 
 const leccionesOrdenadas = [...lecciones].sort(

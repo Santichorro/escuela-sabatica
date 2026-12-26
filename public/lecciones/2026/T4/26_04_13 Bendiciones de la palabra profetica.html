@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bendiciones de la palabra profética — Lección 13</title>
+<meta name="theme-color" content="#181517">
+<link rel="preload" href="../../fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../leccion.css">
+<script>
+  // Esqueleto de carga: la lección se dibuja con su geometría real y cada
+  // texto se muestra como una barra gris en su posición exacta. Cuando las
+  // fuentes están listas (y tras un mínimo breve) aparece el contenido.
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('sk', 'sk-wait', 'is-loading');
+    var MIN = 450, MAX_FONTS = 2000;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wait = function (ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); };
+    var dom = new Promise(function (ok) {
+      if (document.readyState !== 'loading') ok();
+      else document.addEventListener('DOMContentLoaded', ok);
+    });
+    // Se piden explícitamente las fuentes que usa la lección; si no, el
+    // navegador puede darlas por "listas" antes de empezar a descargarlas.
+    var fonts = dom.then(function () {
+      if (!document.fonts || !document.fonts.load) return null;
+      var faces = ['400 16px "Outfit Variable"', '600 16px "Outfit Variable"',
+                   '400 16px "Newsreader Variable"', 'italic 400 16px "Newsreader Variable"'];
+      var loads = Promise.all(faces.map(function (f) { return document.fonts.load(f); }))
+        .then(function () { return document.fonts.ready; });
+      return Promise.race([loads, wait(MAX_FONTS)]);
+    });
+    // Mientras llegan las fuentes no se muestra nada: así el esqueleto ya
+    // tiene el tamaño definitivo y no se mueve.
+    fonts.then(function () { root.classList.remove('sk-wait'); });
+    Promise.all([fonts, wait(MIN)]).then(function () {
+      requestAnimationFrame(function () {
+        // La animación de entrada de la página desplazaría el contenido.
+        var fi = document.querySelectorAll('.fade-in');
+        for (var i = 0; i < fi.length; i++) fi[i].classList.remove('fade-in');
+        root.classList.remove('is-loading');
+        setTimeout(function () { root.classList.remove('sk'); }, reduce ? 0 : 450);
+      });
+    });
+  })();
+</script>
+</head>
+<body>
+<div class="app">
+
+  <header class="app-header">
+    <div class="header-row">
+      <a class="back-link" href="/#biblioteca" aria-label="Volver a la biblioteca"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></svg><span class="back-link__text" aria-hidden="true">Biblioteca</span></a>
+      <div>
+        <span class="eyebrow" id="sectionLabel">Lección 13</span>
+        <h1 class="page-title" id="pageTitle">Portada</h1>
+      </div>
+      <span class="page-counter" id="pageCounterTop"></span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </header>
+
+  <div class="content-scroll" id="contentScroll">
+    <div class="content-inner" id="contentInner"></div>
+  </div>
+
+  <footer class="app-footer">
+    <button class="nav-btn" id="prevBtn">‹ Anterior</button>
+    <button class="toc-btn" id="tocBtn" aria-label="Índice"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg></button>
+    <button class="nav-btn nav-btn--primary" id="nextBtn">Siguiente ›</button>
+  </footer>
+
+  <div class="toc-overlay" id="tocOverlay">
+    <div class="toc-panel">
+      <div class="toc-head">
+        <span>Índice de la lección</span>
+        <button id="tocClose" aria-label="Cerrar"><svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button>
+      </div>
+      <ul id="tocList"></ul>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+
+  var qn = 0;
+
+  function v(label, text){
+    return '<div class="verse-block"><span class="block-label">' + label + '</span><blockquote>' + text + '</blockquote></div>';
+  }
+  function e(paras, cite, note){
+    if(typeof paras === 'string'){ paras = [paras]; }
+    var inner = paras.map(function(t){ return '<blockquote>' + t + '</blockquote>'; }).join('');
+    return '<div class="egw-block"><span class="block-label">ESPÍRITU DE PROFECÍA</span>' + inner + '<cite>' + cite + '</cite>' +
+      (note ? '<p class="block-note"><b>Nota para el maestro:</b> ' + note + '</p>' : '') + '</div>';
+  }
+  function q(question, answer){
+    qn++;
+    var id = 'a' + qn;
+    return '<div class="question-card">' +
+      '<span class="question-label">PREGUNTA ' + qn + ' PARA DISCUSIÓN</span>' +
+      '<p class="question-text">' + question + '</p>' +
+      '<button class="answer-toggle" aria-expanded="false" data-answer="' + id + '">Ver respuesta orientativa</button>' +
+      '<div class="answer-panel" id="' + id + '"><span class="who">GUÍA PARA EL MAESTRO</span>' + answer + '</div>' +
+    '</div>';
+  }
+
+
+  // Bloques añadidos desde la lección 9: estudio de palabra, ilustración,
+  // aplicación práctica e idea central (estilos en leccion.css).
+  function w(lang, term, orig, code, body){
+    return '<div class="word-block"><span class="block-label">ESTUDIO DE PALABRA · ' + lang.toUpperCase() + '</span>' +
+      '<p class="word-term"><span class="word-translit">' + term + '</span> <span class="word-orig" lang="' + code + '">' + orig + '</span></p>' +
+      '<p>' + body + '</p></div>';
+  }
+  function il(title, text, limit){
+    return '<div class="illus-block"><span class="block-label">ILUSTRACIÓN</span><h3>' + title + '</h3><p>' + text + '</p>' +
+      (limit ? '<div class="illus-limit"><span class="block-label">LÍMITE DE LA ILUSTRACIÓN</span><p>' + limit + '</p></div>' : '') + '</div>';
+  }
+  function ap(title, items){
+    return '<div class="apply-block"><span class="block-label">APLICACIÓN PRÁCTICA</span><h3>' + title + '</h3><ol class="steps">' +
+      items.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ol></div>';
+  }
+  function key(text){
+    return '<div class="key-idea"><span class="block-label">IDEA CENTRAL</span><p>' + text + '</p></div>';
+  }
+
+
+  var pages = [
+
+    /* 0 ---------------- PORTADA */
+    {
+      tag: "Lección 13 · 4to trimestre 2026",
+      title: "Portada",
+      html:
+        "<div class=\"cover\"><span class=\"kicker\">4TO TRIMESTRE 2026 · LECCIÓN 13</span><h1>Bendiciones de la palabra profética</h1><p class=\"subtitle\">Después de un trimestre entero estudiando el don de profecía, queda la pregunta más práctica: ¿qué produce en nuestra vida? Cinco bendiciones de la palabra profética, y una invitación a probarla de nuevo.</p><div class=\"memory-verse\">«Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.»<cite>2 Timoteo 3:16, 17 — Texto para memorizar</cite></div><p class=\"readings\"><b>Lee para el estudio de esta semana:</b> 1 Corintios 2:2; Juan 1:1-5; 2 Timoteo 3:16, 17; 4:1-5; Isaías 40:1-5; Juan 17:20-23; 1 Corintios 1:10-13.</p><button class=\"start-btn\" id=\"startBtn\">Comenzar la clase →</button></div>"
+    },
+
+    /* 1 ---------------- MÁS SEGURA QUE UNA VOZ DEL CIELO */
+    {
+      tag: "Punto de partida",
+      title: "Más segura que una voz del cielo",
+      html:
+        "<p class=\"lead\">Pedro había estado en el monte de la transfiguración. Vio el rostro de Jesús brillar como el sol y oyó con sus propios oídos la voz del Padre. Pocas personas en la historia han tenido una experiencia tan extraordinaria.</p>" +
+        "<p>Y sin embargo, cuando escribió su última carta, no les dijo a los creyentes que buscaran experiencias como la suya. Les señaló algo todavía más seguro.</p>" +
+        v("2 PEDRO 1:16-19", "«Porque no os hemos dado a conocer el poder y la venida de nuestro Señor Jesucristo siguiendo fábulas artificiosas, sino como habiendo visto con nuestros propios ojos su majestad. Pues cuando él recibió de Dios Padre honra y gloria, le fue enviada desde la magnífica gloria una voz que decía: Este es mi Hijo amado, en el cual tengo complacencia. Y nosotros oímos esta voz enviada del cielo, cuando estábamos con él en el monte santo. Tenemos también la palabra profética más segura, a la cual hacéis bien en estar atentos como a una antorcha que alumbra en lugar oscuro, hasta que el día esclarezca y el lucero de la mañana salga en vuestros corazones;»") +
+        w("Griego", "bebaióteron · auchmērós", "βεβαιότερον · αὐχμηρός", "el", "«Más segura» es bebaióteron: firme, confirmada, garantizada. En los documentos comerciales de la época, bebaíōsis era la garantía legal de una venta. La palabra profética es la garantía de Dios. Y el «lugar oscuro» es auchmērós: un sitio sucio, seco, lúgubre, como un sótano sin ventanas. Pedro no describe un mundo con algo de penumbra, sino un lugar donde sin la lámpara no se ve nada.") +
+        "<p>Nuestra fe no tiene que depender de emociones, de experiencias personales ni de acontecimientos extraordinarios. Tenemos un testimonio preservado. Dios habló por profetas canónicos, cuyos escritos están en la Biblia, y por profetas no canónicos, cuyos mensajes no forman parte de ella. En todos los casos, el verdadero don tenía la misma función: conducir al pueblo hacia Dios.</p>" +
+        e(["«Cualquiera que con rectitud de corazón trate de hacer la voluntad de Dios siguiendo atentamente la luz que ya le ha sido dada, recibirá aún más luz; a esa alma le será enviada alguna estrella de celestial resplandor para guiarla a la plenitud de la verdad.»"], "Maranata: el Señor viene, p. 17") +
+        "<p>En esta última lección del trimestre veremos cinco bendiciones de la palabra profética: exalta a Cristo, confirma la Biblia, distingue la verdad del error, consuela al pueblo de Dios y une a la iglesia. Dios no nos dio el don profético para que sepamos más, sino para que conozcamos mejor a Jesús y vivamos preparados.</p>" +
+        q("Pedro tuvo una experiencia sobrenatural en el monte, pero dijo que la palabra profética es «más segura». ¿Por qué una experiencia personal, por extraordinaria que sea, es una base menos firme para la fe que la Palabra escrita?", "<p>Las experiencias son subjetivas, se desvanecen con el tiempo, se pueden reinterpretar y no se pueden compartir ni verificar. La Palabra escrita es objetiva, permanente y la misma para todos. Conecta con el tema de este trimestre: las experiencias impresionantes no bastan para probar a un profeta (Lección 9). Corrige el extremo de despreciar toda experiencia: la fe incluye el corazón, pero se ancla en la Escritura. Pedro no niega su experiencia; la pone bajo la autoridad de la Palabra.</p>")
+    },
+
+    /* 2 ---------------- LA PROFECÍA EXALTA A CRISTO */
+    {
+      tag: "Tema 1",
+      title: "La profecía exalta a Cristo",
+      html:
+        "<p class=\"lead\">Una de las pruebas más claras de un verdadero ministerio profético es hacia quién dirige nuestra atención. Pablo lo resumió en una frase.</p>" +
+        v("1 CORINTIOS 2:2", "«Pues me propuse no saber entre vosotros cosa alguna sino a Jesucristo, y a este crucificado.»") +
+        v("GÁLATAS 6:14", "«Pero lejos esté de mí gloriarme, sino en la cruz de nuestro Señor Jesucristo, por quien el mundo me es crucificado a mí, y yo al mundo.»") +
+        "<p>Esto no significa que Pablo hablara solo de la crucifixión: sus cartas tratan de todo, desde el matrimonio hasta la comida ofrecida a los ídolos. Significa que todo encontraba su sentido en Cristo. Él era el centro de gravedad de cada tema.</p>" +
+        v("JUAN 1:1-5", "«En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios. Este era en el principio con Dios. Todas las cosas por él fueron hechas, y sin él nada de lo que ha sido hecho, fue hecho. En él estaba la vida, y la vida era la luz de los hombres. La luz en las tinieblas resplandece, y las tinieblas no prevalecieron contra ella.»") +
+        w("Griego", "Lógos", "λόγος", "el", "«Verbo» es lógos: palabra, mensaje, razón. Juan elige el término que conecta todo este trimestre. El Dios que habló por medio de sus profetas tiene una Palabra eterna, y esa Palabra es una Persona. Hebreos lo dice así: Dios, que habló «muchas veces y de muchas maneras» por los profetas, «en estos postreros días nos ha hablado por el Hijo» (Heb. 1:1, 2). Jesús no es solo el tema de la profecía; es la Palabra misma de Dios hecha carne.") +
+        v("JUAN 1:14", "«Y aquel Verbo fue hecho carne, y habitó entre nosotros (y vimos su gloria, gloria como del unigénito del Padre), lleno de gracia y de verdad.»") +
+        "<p>Piensa en lo que significa: aquel por quien existe el universo, con sus miles de millones de galaxias, entró en nuestra historia. El Creador se acercó a criaturas rebeldes, y el mismo que encendió las estrellas murió por nosotros. Toda la profecía bíblica sigue esa dirección: el Antiguo Testamento anticipa al Salvador, y el Nuevo muestra a Jesús cumpliendo lo anunciado.</p>" +
+        e(["«El Espíritu Santo habilitó a los discípulos para exaltar solamente al Señor, y guio la pluma de los historiadores sagrados, para que el mundo tuviese registradas las palabras y las obras de Cristo. Hoy día este Espíritu está obrando constantemente, tratando de atraer la atención de los hombres al gran sacrificio hecho en la cruz del Calvario.»"], "Reflejemos a Jesús, p. 125") +
+        "<p>Y aquí hay una dimensión muy personal. Podemos analizar evidencias acerca de Jesús y entender quién es, pero la fe bíblica no consiste solo en reconocer que Cristo existió, sino en confiar en él. Como dice el folleto, la cuestión de la fe salvadora es más moral que intelectual: cuando el corazón se cierra, la mente también se cierra.</p>" +
+        il("El reflector y el monumento", "De noche, un reflector bien colocado hace visible un monumento que de otro modo pasaría desapercibido. Nadie mira el reflector; todos miran lo que ilumina. Si la gente se queda mirando el foco, algo salió mal.", "La imagen tiene un límite: el reflector no es parte del monumento, pero el don profético sí forma parte de lo que Dios hace para revelarse. La idea es solo esta: el profeta verdadero no busca que lo miren a él, sino que veamos a Cristo.") +
+        q("Si después de estudiar mucha profecía sabes más sobre acontecimientos futuros pero amas menos a Jesús, ¿qué salió mal? ¿Cómo puede pasar eso y cómo lo evitamos?", "<p>Puede pasar cuando la profecía se convierte en un rompecabezas intelectual, en una fuente de miedo o en un arma para ganar discusiones. Señales de alarma: más interés en fechas y conspiraciones que en la cruz, ansiedad en lugar de esperanza, orgullo en lugar de humildad. Para evitarlo: estudiar cada profecía preguntando qué revela de Cristo, leer los Evangelios junto con Daniel y Apocalipsis, y terminar cada estudio en oración. Recuerda que Apocalipsis empieza diciendo que es «la revelación de Jesucristo» (Apoc. 1:1).</p>") +
+        q("Pablo hablaba de muchos temas, pero todo encontraba su sentido en Cristo. Elige un tema práctico de la vida cristiana (la salud, el sábado, la mayordomía o la forma de vestir) y explica cómo cambia cuando lo ponemos en relación con Cristo.", "<p>Busca que el grupo vea la diferencia entre una práctica como regla aislada y una práctica como respuesta al amor de Cristo. Ejemplo: el sábado sin Cristo se vuelve una lista de prohibiciones; con Cristo es un encuentro con el Creador y Redentor (Mar. 2:27, 28). La salud sin Cristo puede volverse culto al cuerpo; con Cristo es cuidar el templo del Espíritu (1 Cor. 6:19, 20). Corrige la idea de que poner a Cristo en el centro hace que las prácticas importen menos; les da su verdadero sentido.</p>")
+    },
+
+    /* 3 ---------------- LA PROFECÍA CONFIRMA LA BIBLIA */
+    {
+      tag: "Tema 2",
+      title: "La profecía confirma la Biblia",
+      html:
+        "<p class=\"lead\">La Biblia misma es el fruto del don profético. Pedro explica cómo llegó hasta nosotros.</p>" +
+        v("2 PEDRO 1:20, 21", "«entendiendo primero esto, que ninguna profecía de la Escritura es de interpretación privada, porque nunca la profecía fue traída por voluntad humana, sino que los santos hombres de Dios hablaron siendo inspirados por el Espíritu Santo.»") +
+        w("Griego", "pherómenoi · theópneustos", "φερόμενοι · θεόπνευστος", "el", "«Inspirados» en 2 Pedro 1:21 traduce pherómenoi: «llevados». Lucas usa el mismo verbo para el barco de Pablo, que era arrastrado por el viento sin poder resistirlo (Hech. 27:15, 17). Los profetas tenían que desplegar las velas, pero el viento era del Espíritu. Y en 2 Timoteo 3:16, «inspirada por Dios» es theópneustos, literalmente «exhalada por Dios», «soplada por Dios». La Escritura nace del aliento de Dios, el mismo que dio vida a Adán (Gén. 2:7).") +
+        v("2 TIMOTEO 3:16, 17", "«Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.»") +
+        "<p>Fíjate en los verbos: enseñar, redargüir (confrontar), corregir, instruir. Dios no nos dio su Palabra solo para responder preguntas teológicas, sino para formar nuestra vida. Sin ella quedaríamos a merced de infinitas ideas sobre Dios, sin una norma segura para evaluarlas.</p>" +
+        "<h2 class=\"section-h\">Disponibilidad no es atención</h2>" +
+        "<p>En tiempos de Jesús, las Escrituras estaban en rollos costosos que la mayoría de la gente no podía tener en casa. Hoy podemos llevar decenas de versiones en el teléfono y encontrar cualquier pasaje en segundos. Pero tener la Biblia en todas partes no significa escucharla. Podemos tenerla siempre a mano y casi nunca detenernos a meditarla.</p>" +
+        "<p>Hay otro riesgo, incluso dentro de la iglesia: usar la Biblia solo para defender nuestras posiciones. Buscamos el versículo que apoya nuestro argumento, pero no dejamos que la Biblia examine nuestra vida.</p>" +
+        v("LUCAS 24:27", "«Y comenzando desde Moisés, y siguiendo por todos los profetas, les declaraba en todas las Escrituras lo que de él decían.»") +
+        "<p>Jesús pudo haberse revelado de inmediato a los discípulos de Emaús. En lugar de eso, los llevó a las Escrituras. Quería que su fe descansara en algo más que una experiencia extraordinaria. El verdadero don profético hace lo mismo: no compite con la Biblia, nos devuelve a ella.</p>" +
+        e(["«Aquellos que han quedado impresionados por las Sagradas Escrituras como la voz de Dios y desean seguir sus enseñanzas deben aprender diariamente y recibir cada día el fervor y el poder espirituales que se han otorgado a todo verdadero creyente mediante el don del Espíritu Santo.»"], "«The Work of the Holy Spirit in Conversion», Signs of the Times, 8 de marzo de 1910, p. 6 (según cita el folleto)") +
+        il("El espejo y la ventana", "Algunos leen la Biblia como una ventana: sirve para mirar a los demás y ver sus errores. Pero Santiago la compara con un espejo, donde nos vemos a nosotros mismos (Stg. 1:23-25). El que se mira y se va sin cambiar nada se engaña.", "Toda imagen simplifica. La Biblia también es ventana: nos deja ver a Dios, su carácter y su plan. El punto es el orden: antes de usarla para mirar a otros, dejemos que nos muestre a nosotros.") +
+        q("¿Por qué crees que Jesús, en el camino a Emaús, no se reveló de inmediato, sino que primero les explicó las Escrituras? ¿Qué dice eso sobre cuán fundamental debe ser la Palabra para nosotros?", "<p>Jesús quería que su fe no dependiera de verlo físicamente, porque pronto ascendería y ya no lo verían. Fundamentarla en la Escritura la hacía duradera y transferible a todos los creyentes futuros. Además, su corazón «ardía» mientras les explicaba las Escrituras, antes de reconocerlo (Luc. 24:32). Conecta con nosotros: tampoco lo vemos, pero tenemos lo mismo que ellos, la Palabra. Pregunta: ¿cuándo fue la última vez que te ardió el corazón leyendo la Biblia?</p>") +
+        q("¿La Biblia es realmente tu regla de fe y práctica, o se ha convertido en un libro que consultas solo para confirmar una opinión? ¿Qué hábitos concretos marcan la diferencia?", "<p>Es una pregunta de autoevaluación; invita a la honestidad sin exponer a nadie. Hábitos que ayudan: leer libros completos y no solo versículos sueltos, leer antes de buscar respuestas en redes, preguntar «¿qué me pide este texto?» antes de «¿qué dice de los demás?», memorizar pasajes, estudiar en grupo. Señala que 2 Timoteo 3:17 tiene un propósito práctico: estar «enteramente preparado para toda buena obra». La medida de nuestra relación con la Biblia no es cuánto sabemos, sino cuánto nos transforma.</p>")
+    },
+
+    /* 4 ---------------- UN DETECTOR DE LA VERDAD */
+    {
+      tag: "Tema 3",
+      title: "Un detector de la verdad",
+      html:
+        "<p class=\"lead\">Algunos estudiosos calculan que hay más de 45.000 confesiones cristianas en el mundo. Una fe que comenzó con Jesucristo se ha ramificado en miles de credos, muchos contradictorios entre sí. No todos pueden tener razón.</p>" +
+        "<p>Hoy nunca fue tan fácil encontrar enseñanza religiosa: en segundos, internet ofrece predicadores, maestros y líderes con interpretaciones completamente distintas. Pero más opciones no significan más claridad. Pablo lo anunció:</p>" +
+        v("2 TIMOTEO 4:1-5", "«Te encarezco delante de Dios y del Señor Jesucristo, que juzgará a los vivos y a los muertos en su manifestación y en su reino, que prediques la palabra; que instes a tiempo y fuera de tiempo; redarguye, reprende, exhorta con toda paciencia y doctrina. Porque vendrá tiempo cuando no sufrirán la sana doctrina, sino que teniendo comezón de oír, se amontonarán maestros conforme a sus propias concupiscencias, y apartarán de la verdad el oído y se volverán a las fábulas. Pero tú sé sobrio en todo, soporta las aflicciones, haz obra de evangelista, cumple tu ministerio.»") +
+        w("Griego", "knēthómenoi tēn akoēn · mýthoi", "κνηθόμενοι τὴν ἀκοήν · μῦθοι", "el", "«Teniendo comezón de oír» describe literalmente oídos que pican y buscan quien los rasque: gente que quiere escuchar algo que le resulte agradable. Y «se amontonarán» sugiere acumular maestros como quien colecciona. El resultado son los mýthoi, «fábulas»: relatos que entretienen, pero no son verdad. Pedro usó la misma palabra para decir que el evangelio no es «fábulas artificiosas» (2 Ped. 1:16).") +
+        "<p>Aquí está uno de los mayores peligros espirituales: no solo creer una mentira por falta de información, sino preferirla porque es más cómoda que la verdad. Pablo describe a quienes «no recibieron el amor de la verdad» (2 Tes. 2:10).</p>" +
+        "<h2 class=\"section-h\">Escrito está</h2>" +
+        "<p>Desde el Edén, la estrategia de Satanás ha sido mezclar la verdad con el error. Tomó la palabra de Dios, sembró dudas y la torció: «¿Conque Dios os ha dicho…?» (Gén. 3:1). En el desierto incluso citó la Escritura para tentar a Jesús. Pero Cristo respondió:</p>" +
+        v("MATEO 4:4", "«Él respondió y dijo: Escrito está: No sólo de pan vivirá el hombre, sino de toda palabra que sale de la boca de Dios.»") +
+        "<p>Por eso necesitamos una norma objetiva. No podemos decidir qué es verdad porque una enseñanza nos guste, sea popular o suene convincente. El don profético funciona como un detector que nos devuelve a la verdad revelada. Y eso exige una actitud incómoda pero necesaria: estar dispuestos a cambiar de opinión cuando descubrimos que algo que siempre creímos no tiene base bíblica.</p>" +
+        v("JUAN 8:31, 32", "«Dijo entonces Jesús a los judíos que habían creído en él: Si vosotros permaneciereis en mi palabra, seréis verdaderamente mis discípulos; y conoceréis la verdad, y la verdad os hará libres.»") +
+        "<p>El folleto propone un ejercicio: si tomas en serio el cuarto mandamiento y la enseñanza bíblica sobre el estado de los muertos, las opciones se reducen muchísimo. Es un argumento útil, pero conviene usarlo con humildad. La pregunta no es «¿qué iglesia me gusta más?» ni «¿cómo gano esta discusión?», sino «¿qué enseña realmente la Biblia?». Y esa pregunta también nos examina a nosotros.</p>" +
+        e(["«Mientras exaltaba «la palabra profética más segura» como una guía cierta en tiempos de peligro, el apóstol advirtió solemnemente a la iglesia contra la antorcha de la falsa profecía, que sería levantada por «falsos maestros», que introducirían «encubiertamente herejías destructoras, y aun» negarían «al Señor».»"], "Reflejemos a Jesús, p. 213") +
+        il("La brújula", "En un bosque denso, cada sendero parece el correcto y cada guía improvisado tiene su opinión. La brújula no discute ni se deja convencer: apunta siempre al norte. Quien la consulta puede caminar entre opiniones sin perderse.", "La brújula funciona sola; la Biblia no se lee sin el Espíritu Santo, que guía a toda la verdad (Juan 16:13). Y una brújula no tiene relación con quien la usa; Dios sí: su Palabra es la voz de alguien que nos ama.") +
+        q("Pablo advierte sobre personas con «comezón de oír» que buscan maestros a su medida. ¿Cómo se ve eso hoy, en las redes y también dentro de la iglesia? ¿Cómo sabemos si nosotros mismos tenemos esa comezón?", "<p>Ejemplos: los algoritmos que nos muestran solo lo que confirma lo que ya pensamos, los predicadores que nunca hablan del arrepentimiento, elegir iglesia o canal según si nos hace sentir bien. Dentro de la iglesia: preferir solo los temas que nos gustan (profecía sí, mayordomía no). Señales personales: si nunca nos incomoda lo que escuchamos, si rechazamos un texto porque nos molesta antes de estudiarlo. El antídoto es la actitud de Jesús: «escrito está», aunque no sea lo que queremos oír.</p>") +
+        q("¿Qué haces cuando encuentras una enseñanza bíblica distinta de lo que siempre creíste? ¿Cómo distinguimos entre la firmeza en la verdad y la terquedad?", "<p>Lleva al grupo a un proceso concreto: no aceptar ni rechazar por tradición o preferencia, sino estudiar el texto en su contexto, comparar con toda la Escritura, orar, consultar a otros con humildad. Firmeza es mantenerse en lo que la Biblia enseña claramente; terquedad es negarse a examinar. Recuerda que la verdad no le teme a la investigación, y que los pioneros adventistas cambiaron varias de sus ideas cuando estudiaron mejor la Biblia (Lección 8).</p>")
+    },
+
+    /* 5 ---------------- LA PROFECÍA CONSUELA AL PUEBLO DE DIOS */
+    {
+      tag: "Tema 4",
+      title: "La profecía consuela al pueblo de Dios",
+      html:
+        "<p class=\"lead\">Cuando pensamos en profetas, solemos imaginar reprensiones. Pero hay una función del don profético que pasamos por alto con facilidad: Dios también habla para consolar.</p>" +
+        v("ISAÍAS 40:1, 2", "«Consolaos, consolaos, pueblo mío, dice vuestro Dios. Hablad al corazón de Jerusalén; decidle a voces que su tiempo es ya cumplido, que su pecado es perdonado; que doble ha recibido de la mano de Jehová por todos sus pecados.»") +
+        w("Hebreo", "dabberú al-lev", "דַּבְּרוּ עַל־לֵב", "he", "«Hablad al corazón» es una expresión de ternura. Se usa cuando Siquem quiere ganarse el amor de Dina (Gén. 34:3), cuando el levita va a buscar a su esposa para reconciliarse (Jue. 19:3) y cuando Dios dice de Israel, como un esposo herido: «la llevaré al desierto, y hablaré a su corazón» (Ose. 2:14). Y la repetición, «consolaos, consolaos», intensifica el mensaje. Dios no solo dio a Isaías palabras de consuelo; le indicó cómo decirlas: con ternura, al corazón.") +
+        "<p>Judá enfrentaría consecuencias dolorosas, pero Dios no quería que confundieran la disciplina con el abandono. Aun en el exilio los llama «pueblo mío». Él corrige, pero no disfruta viendo sufrir a sus hijos. Advierte, pero también sostiene.</p>" +
+        "<p>Ese patrón aparece desde el principio. Después del pecado, Adán y Eva se escondieron, y fue Dios quien salió a buscarlos: «¿Dónde estás tú?» (Gén. 3:9). Antes de sacarlos del Edén, les anunció un Salvador (3:15) y les hizo ropa (3:21). El mensaje profético no es solo «esto está mal»; también es «Dios todavía no terminó contigo».</p>" +
+        v("MATEO 11:28, 29", "«Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar. Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas;»") +
+        "<h2 class=\"section-h\">Una profecía que salvó vidas</h2>" +
+        "<p>Jesús dio a sus discípulos una advertencia concreta: «cuando viereis a Jerusalén rodeada de ejércitos… los que estén en Judea, huyan a los montes» (Luc. 21:20, 21). Décadas después, cuando los ejércitos romanos rodearon la ciudad, los cristianos recordaron la advertencia. Eusebio, historiador de la iglesia del siglo IV, registra que la comunidad cristiana de Jerusalén huyó a Pela, al otro lado del Jordán, antes de la destrucción del año 70. La profecía no fue una amenaza: fue una puerta de escape.</p>" +
+        "<p>La vida cristiana no elimina el sufrimiento. La Biblia habla de persecución, pérdida y aflicción (2 Tim. 3:12). Por eso la esperanza cristiana no consiste en negar el dolor, sino en saber que el dolor no tendrá la última palabra:</p>" +
+        v("APOCALIPSIS 21:4", "«Enjugará Dios toda lágrima de los ojos de ellos; y ya no habrá muerte, ni habrá más llanto, ni clamor, ni dolor; porque las primeras cosas pasaron.»") +
+        "<p>Una madre contaba que, tras la muerte de la abuela, su hijo pequeño lloraba desconsolado cada vez que se lastimaba, no por el golpe, sino porque extrañaba a su abuela. Lo único que lo calmaba era escuchar esta promesa: no habrá más muerte, y allí tendrán todo el tiempo del mundo para estar juntos. La separación duele, y no hay que fingir que no. Pero la esperanza permite sobrellevar el dolor de otra manera.</p>" +
+        e(["«El único verdadero consuelo que encuentro consiste en mirar más allá del conflicto y contemplar el triunfo final, la gloria de Dios que refleja su resplandor sobre los vencedores. La profecía señala con certeza el resultado final del conflicto, y por fe lo podemos ver.»"], "Cada día con Dios, p. 196") +
+        il("La esperanza en el hielo", "En 1915, el barco del explorador Ernest Shackleton quedó atrapado y aplastado por el hielo antártico. Su tripulación pasó meses en condiciones extremas, y sin embargo los veintiocho hombres sobrevivieron. Los relatos de la expedición destacan cómo su líder mantuvo viva la certeza del rescate. Esa esperanza los sostuvo cuando todo parecía perdido.", "La comparación se queda corta: la esperanza de esos hombres dependía de un líder humano que podía fallar, y el propio Shackleton tuvo que arriesgar la vida en el mar para ir a buscar ayuda. Nuestra esperanza descansa en las promesas de Dios, que ya cumplió muchas de sus profecías y que vendrá él mismo a buscarnos.") +
+        v("2 CORINTIOS 1:3, 4", "«Bendito sea el Dios y Padre de nuestro Señor Jesucristo, Padre de misericordias y Dios de toda consolación, el cual nos consuela en todas nuestras tribulaciones, para que podamos también nosotros consolar a los que están en cualquier tribulación, por medio de la consolación con que nosotros somos consolados por Dios.»") +
+        q("Dios le dijo a Isaías no solo qué decir, sino cómo decirlo: «hablad al corazón». ¿Qué nos enseña eso sobre la forma en que compartimos la verdad, sobre todo con quien está sufriendo?", "<p>La verdad dicha sin ternura puede herir más de lo que ayuda. Ejemplos de lo que no hacer: citar versículos como respuesta automática al duelo, decir «todo pasa por algo», explicar el sufrimiento ajeno, culpar a alguien de su depresión por «falta de fe». Lo que sí: escuchar, acompañar, llorar con quien llora (Rom. 12:15), ofrecer la esperanza sin apurar el proceso. Recuerda que Jesús lloró ante la tumba de Lázaro aunque iba a resucitarlo (Juan 11:35).</p>") +
+        q("Pablo dice que Dios nos consuela «para que podamos también nosotros consolar». ¿Cómo ha usado Dios tu propio sufrimiento para que puedas ayudar a otros? ¿A quién podrías consolar esta semana?", "<p>Invita a compartir solo a quien quiera; es una pregunta delicada. Muchas veces quien ha pasado por un duelo, una enfermedad o una crisis es quien mejor acompaña a otros en lo mismo. Ayuda a ver que el consuelo de Dios no termina en nosotros: es una cadena. Cierra con una acción concreta: pensar en una persona de la iglesia o la familia que está atravesando un momento difícil y buscarla esta semana.</p>")
+    },
+
+    /* 6 ---------------- LA PROFECÍA UNE AL CUERPO DE CRISTO */
+    {
+      tag: "Tema 5",
+      title: "La profecía une al cuerpo de Cristo",
+      html:
+        "<p class=\"lead\">Poco antes de la cruz, Jesús oró por sus discípulos. Y también por nosotros, los que creeríamos por su testimonio. ¿Qué pidió?</p>" +
+        v("JUAN 17:20, 21", "«Mas no ruego solamente por éstos, sino también por los que han de creer en mí por la palabra de ellos, para que todos sean uno; como tú, oh Padre, en mí, y yo en ti, que también ellos sean uno en nosotros; para que el mundo crea que tú me enviaste.»") +
+        "<p>Jesús sabía que su iglesia estaría formada por personas profundamente diferentes: de culturas, historias, personalidades y clases sociales distintas. Aun así, pidió una unidad tan profunda que fuera una evidencia ante el mundo. Pero no pidió uniformidad. La unidad cristiana ocurre cuando personas diferentes se unen alrededor de un mismo Cristo, una misma verdad y una misma misión.</p>" +
+        v("1 CORINTIOS 1:10-13", "«Os ruego, pues, hermanos, por el nombre de nuestro Señor Jesucristo, que habléis todos una misma cosa, y que no haya entre vosotros divisiones, sino que estéis perfectamente unidos en una misma mente y en un mismo parecer. Porque he sido informado acerca de vosotros, hermanos míos, por los de Cloé, que hay entre vosotros contiendas. Quiero decir, que cada uno de vosotros dice: Yo soy de Pablo; y yo de Apolos; y yo de Cefas; y yo de Cristo. ¿Acaso está dividido Cristo? ¿Fue crucificado Pablo por vosotros? ¿O fuisteis bautizados en el nombre de Pablo?»") +
+        w("Griego", "katērtisménoi", "κατηρτισμένοι", "el", "«Perfectamente unidos» viene del verbo katartízō, el mismo que vimos la semana pasada en Efesios 4:12: remendar las redes, colocar un hueso en su lugar. Una iglesia dividida es como una red rota: no puede pescar. La unidad no es un adorno para que la iglesia se vea bien, sino una condición para la misión.") +
+        "<p>El problema en Corinto no era que existieran preferencias distintas, sino que esas preferencias reemplazaban lo que debía unirlos. Las divisiones existen desde el principio (Hech. 6:1), y los dones del Espíritu, el profético incluido, se dieron precisamente para edificar el cuerpo «hasta que todos lleguemos a la unidad de la fe» (Efe. 4:13). Un verdadero ministerio profético no produce una comunidad de personalidades, facciones o disputas: une a los creyentes en torno a Cristo, a su Palabra y a su misión.</p>" +
+        e(["«Todo lo que la profecía predijo como habiendo de acontecer hasta el momento actual, se lee cumplido en las páginas de la historia, y podemos tener la seguridad de que todo lo que falta por cumplir se realizará en su orden… La Biblia, y tan solo la Biblia, presenta una visión correcta de estas cosas.»"], "Maranata: el Señor viene, p. 70") +
+        "<h2 class=\"section-h\">Una iglesia de todas las naciones</h2>" +
+        "<p>La Iglesia Adventista es quizás el cuerpo protestante más diverso del mundo: presente en más de doscientos países, con cientos de idiomas y culturas. La diversidad puede ser una riqueza o un motivo de división. La diferencia está en lo que ocupa el centro. Y en una época de polarización en redes sociales, donde se nos empuja a dividirnos por todo, una iglesia unida es un testimonio poderoso: «para que el mundo crea».</p>" +
+        e(["«Comprender la voluntad de Dios, tal como está revelada en la segura palabra profética, es para nosotros un maravilloso privilegio, pero nos impone una pesada responsabilidad. Dios espera que impartamos a otros el conocimiento que nos ha dado.»"], "Exaltad a Jesús, p. 351") +
+        q("Jesús pidió unidad, no uniformidad. ¿Cuál es la diferencia? Da ejemplos de diferencias en la iglesia que son una riqueza y de diferencias que se convierten en división.", "<p>Riqueza: distintas culturas, estilos de adoración dentro de los principios bíblicos, dones y personalidades diferentes, generaciones con miradas distintas. División: cuando una preferencia (de música, de liderazgo, de estilo) se vuelve una prueba de fidelidad, o cuando nos agrupamos alrededor de personas («yo soy de tal pastor», «yo sigo a tal canal»). La clave es lo que ocupa el centro. Corrige la idea de que unidad significa no hablar nunca de la verdad: Pablo pidió unidad «en una misma mente», alrededor de la verdad, no a costa de ella.</p>") +
+        q("Cuando surgen diferencias en tu iglesia local o en el grupo de WhatsApp de la iglesia, ¿estás construyendo puentes alrededor de Cristo o alimentando divisiones alrededor de preferencias? ¿Qué acciones concretas ayudan a la unidad?", "<p>Busca respuestas prácticas: no reenviar críticas, hablar directamente con la persona y no a sus espaldas (Mat. 18:15), orar por quien piensa distinto, servir juntos en un proyecto, escuchar antes de opinar. Recuerda que la unidad tiene un propósito misionero: el mundo nos observa. Pregunta qué vería alguien que llegara por primera vez a nuestra iglesia: ¿una familia o grupos separados?</p>")
+    },
+
+    /* 7 ---------------- GUSTAD Y VED */
+    {
+      tag: "Cierre del trimestre",
+      title: "Gustad y ved",
+      html:
+        "<p class=\"lead\">Hace algunos años, una marca de cereales intentó recuperar a los clientes que se habían ido a la competencia con un eslogan curioso: «Pruébalos de nuevo por primera vez».</p>" +
+        "<p>Quizás esa frase sirva para muchos de nosotros. Hemos escuchado seminarios sobre Elena de White, conocemos su biografía y podemos citar alguna frase, pero nunca hemos saboreado sus escritos por nosotros mismos. Solo quien los lee, en su contexto, puede apreciar lo que Dios nos ha dado.</p>" +
+        "<p>Una investigación de Roger Dudley y Des Cummings encontró que los miembros que leen regularmente los escritos de Elena de White tienden a tener una relación más profunda con Jesús, mayor seguridad de salvación, culto familiar más frecuente y más deseo de testificar que quienes los leen ocasionalmente o nunca (Ministerio Adventista, julio-agosto de 1984, p. 7).</p>" +
+        v("SALMO 34:8", "«Gustad, y ved que es bueno Jehová; dichoso el hombre que confía en él.»") +
+        "<h2 class=\"section-h\">Lo que aprendimos este trimestre</h2>" +
+        "<ul class=\"marks\"><li>Dios es un Dios que se comunica: habla porque quiere una relación.</li><li>Llama a sus profetas, los inspira y los acompaña, en el Antiguo y en el Nuevo Testamento.</li><li>Sus escritos tienen autoridad, se interpretan con principios bíblicos y siempre se someten a la Escritura.</li><li>Los profetas se prueban: armonía con la Biblia, exaltación de Cristo, buenos frutos y cumplimiento.</li><li>Dios habló en cada momento crucial de la historia, y no guarda silencio en el tiempo del fin.</li><li>La palabra profética exalta a Cristo, confirma la Biblia, distingue la verdad, consuela y une.</li></ul>" +
+        v("HEBREOS 6:19", "«La cual tenemos como segura y firme ancla del alma, y que penetra hasta dentro del velo,»") +
+        il("El ancla", "Todos hemos vivido tormentas que hacen crujir cada madera del barco. Un ancla no detiene la tormenta, pero impide que el barco se estrelle contra las rocas. La palabra profética no es un efecto especial de Dios: es un ancla que nos mantiene firmes junto a él hasta llegar al puerto.", "Un ancla mantiene el barco quieto, pero la vida cristiana es un viaje con destino. La esperanza nos sujeta en la tormenta y también nos mueve hacia adelante. Y en Hebreos, el ancla no está clavada en el fondo del mar, sino «dentro del velo», en el santuario celestial, donde Jesús intercede por nosotros.") +
+        q("Después de trece semanas estudiando el don de profecía, ¿qué idea te impactó más? ¿Qué vas a hacer distinto a partir de ahora con lo que aprendiste?", "<p>Usa esta pregunta como cierre del trimestre. Da tiempo para que varios compartan. Busca respuestas concretas y no solo «aprendí mucho»: empezar a leer un libro de Elena de White, verificar las citas antes de compartirlas, estudiar la Biblia con método, probar con la Palabra lo que escucha en redes. Puedes compartir primero tu propia respuesta para animar al grupo. Recuerda que la pregunta ya no es si existe el don de profecía, sino qué hacemos con lo que Dios nos mostró.</p>")
+    },
+
+    /* 8 ---------------- PROBARLA DE NUEVO POR PRIMERA VEZ */
+    {
+      tag: "Aplicación",
+      title: "Probarla de nuevo por primera vez",
+      html:
+        "<p class=\"lead\">Las bendiciones de la palabra profética no son para quien la conoce, sino para quien la vive.</p>" +
+        ap("Para esta semana", ["Pruébala de nuevo por primera vez: elige un libro de Elena de White (El camino a Cristo, El Deseado de todas las gentes o Palabras de vida del gran Maestro) y lee un capítulo cada día con la Biblia abierta.", "Antes de compartir una enseñanza religiosa que te llegue por redes o WhatsApp, compárala con la Biblia. Si no puedes comprobarla, no la reenvíes.", "Busca a una persona que esté pasando por un momento difícil y llévale consuelo: una visita, una llamada o un mensaje con una promesa como Isaías 40:1 o Apocalipsis 21:4.", "Da un paso por la unidad: reconcíliate con alguien, ora por un hermano con quien tienes diferencias o sirve junto a alguien con quien normalmente no trabajas."])
+    },
+
+    /* 9 ---------------- PARA AMAR MÁS A JESÚS */
+    {
+      tag: "Cierre",
+      title: "Para amar más a Jesús",
+      html:
+        "<p class=\"lead\">La palabra profética no es solo una fuente de información sobre el futuro. Su mayor valor está en lo que produce: nos lleva a Cristo, nos devuelve a la Biblia, nos protege del error, nos consuela en el dolor y nos une como pueblo para que el mundo crea.</p>" +
+        "<p>Las mayores bendiciones de la palabra profética no pertenecen a quienes la conocen, sino a quienes dejan que los lleve a Jesús, transforme su vida, fortalezca su esperanza y los prepare para servir.</p>" +
+        key("La profecía no se nos dio para saber más, sino para amar más a Jesús y vivir preparados para su regreso.") +
+        "<div class=\"closing-prompt\"><p>«Toda la Escritura es inspirada por Dios, y útil para enseñar, para redargüir, para corregir, para instruir en justicia, a fin de que el hombre de Dios sea perfecto, enteramente preparado para toda buena obra.» — 2 Timoteo 3:16, 17</p></div>"
+    }
+  ];
+
+  var current = 0;
+  var total = pages.length;
+
+  var contentInner = document.getElementById('contentInner');
+  var pageTitle = document.getElementById('pageTitle');
+  var sectionLabel = document.getElementById('sectionLabel');
+  var pageCounterTop = document.getElementById('pageCounterTop');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var tocBtn = document.getElementById('tocBtn');
+  var tocClose = document.getElementById('tocClose');
+  var tocOverlay = document.getElementById('tocOverlay');
+  var tocList = document.getElementById('tocList');
+  var contentScroll = document.getElementById('contentScroll');
+
+  function buildToc(){
+    tocList.innerHTML = '';
+    pages.forEach(function(p, i){
+      var li = document.createElement('li');
+      var btn = document.createElement('button');
+      btn.innerHTML = '<span class="n">' + (i+1).toString().padStart(2,'0') + '</span><span>' + p.title + '</span>';
+      if(i === current) btn.classList.add('active');
+      btn.addEventListener('click', function(){ goTo(i); closeToc(); });
+      li.appendChild(btn);
+      tocList.appendChild(li);
+    });
+  }
+
+  function render(){
+    var p = pages[current];
+    pageTitle.textContent = p.title;
+    sectionLabel.textContent = p.tag;
+    pageCounterTop.textContent = (current+1) + ' / ' + total;
+    progressFill.style.width = ((current+1)/total*100) + '%';
+    contentInner.innerHTML = p.html;
+    contentInner.classList.remove('fade-in');
+    void contentInner.offsetWidth;
+    contentInner.classList.add('fade-in');
+    contentScroll.scrollTop = 0;
+
+    prevBtn.disabled = (current === 0);
+    if(current === total - 1){ nextBtn.textContent = 'Reiniciar ↺'; }
+    else if(current === 0){ nextBtn.textContent = 'Comenzar →'; }
+    else { nextBtn.textContent = 'Siguiente ›'; }
+
+    var startBtn = document.getElementById('startBtn');
+    if(startBtn){ startBtn.addEventListener('click', function(){ goTo(current+1); }); }
+
+    try{ history.replaceState(null, '', '#p' + (current+1)); }catch(err){}
+    buildToc();
+  }
+
+  function goTo(i){
+    if(i < 0) i = 0;
+    if(i > total - 1) i = total - 1;
+    current = i;
+    render();
+  }
+
+  prevBtn.addEventListener('click', function(){ goTo(current - 1); });
+  nextBtn.addEventListener('click', function(){
+    if(current === total - 1){ goTo(0); } else { goTo(current + 1); }
+  });
+
+  tocBtn.addEventListener('click', function(){ tocOverlay.classList.add('open'); });
+  tocClose.addEventListener('click', closeToc);
+  tocOverlay.addEventListener('click', function(ev){ if(ev.target === tocOverlay) closeToc(); });
+  function closeToc(){ tocOverlay.classList.remove('open'); }
+
+  contentInner.addEventListener('click', function(ev){
+    var btn = ev.target.closest('.answer-toggle');
+    if(!btn) return;
+    var panel = document.getElementById(btn.getAttribute('data-answer'));
+    if(!panel) return;
+    var opening = !panel.classList.contains('open');
+    panel.classList.toggle('open');
+    btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    btn.textContent = opening ? 'Ocultar respuesta' : 'Ver respuesta orientativa';
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){ closeToc(); return; }
+    if(tocOverlay.classList.contains('open')) return;
+    if(ev.key === 'ArrowRight') goTo(current+1);
+    if(ev.key === 'ArrowLeft') goTo(current-1);
+  });
+
+  var tx = null, ty = null;
+  contentScroll.addEventListener('touchstart', function(ev){
+    tx = ev.changedTouches[0].clientX;
+    ty = ev.changedTouches[0].clientY;
+  }, {passive:true});
+  contentScroll.addEventListener('touchend', function(ev){
+    if(tx === null) return;
+    var dx = ev.changedTouches[0].clientX - tx;
+    var dy = ev.changedTouches[0].clientY - ty;
+    if(Math.abs(dx) > 90 && Math.abs(dx) > Math.abs(dy) * 2){
+      if(dx < 0) goTo(current+1); else goTo(current-1);
+    }
+    tx = null; ty = null;
+  }, {passive:true});
+
+  var start = 0;
+  var m = /^#p(\d+)$/.exec(location.hash || '');
+  if(m){ start = Math.max(0, Math.min(total-1, parseInt(m[1],10) - 1)); }
+  current = start;
+  render();
+})();
+</script>
+</body>
+</html>
